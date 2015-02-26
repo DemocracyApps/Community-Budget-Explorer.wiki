@@ -36,5 +36,19 @@ Parameter rows have 2 columns. The first contains the string "#GBE#", the second
 A parameter row may be occur on any row and will change settings for all subsequent rows.
 
 ## DataSet
-When a collection of 
+A DataSet connects all the items associated with a single uploaded dataset, tying them into a specific chart of accounts and organization, and making it easy to replace with updated data. The DataSet structure contains at least the following fields:
+
+* Organization ID
+* Chart of Accounts ID
+* Granularity (Annual, Monthly, or Daily - of course daily data may contain multiple transactions, but we don't track by time)
+* Earliest Date
+* Latest Date
+* Description
+* Created at date/time
+* Modified date/time
+* Properties
+* Category Order (an array of category type IDs in the order categories appear in the dataset).
+
+The category order field is a compromise between the amount of information required for individual data items and over-rigidity if we were to specify order at the chart of accounts level (which would make it very hard to change the default order of categories). In the vast majority of cases a dataset will be replaced rather than updated and so there's no need to worry about how to change the order of categories.
+
 
