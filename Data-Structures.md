@@ -12,11 +12,10 @@ This is an individual record, e.g., an actual or budget amount for a specific ac
 * Day
 * Account ID
 * Category IDs*
-* Dataset ID**
+* Dataset ID
 
- (*) asldkjf
+ (*) Datasets are associated with a chart of accounts that, among other things, defines the categories that are available and their "natural order". An individual data item has an array of ids that are in this natural order (rather than using a name:value pair approach).
 
- (**) laksjdflkasjdf
 
 
 ## DataSet
