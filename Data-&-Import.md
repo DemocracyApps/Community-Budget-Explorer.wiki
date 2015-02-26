@@ -1,8 +1,30 @@
 # Overview
 This page describes the key data structures that underlie the GBE. The goal here is a set of structures that are general enough that they can describe budget and other financial data from a wide range of government organizations while remaining simple enough to work with easily.
 
-### Properties
-Many of the data structures below include a field called 'Properties'. This is just a store (persisted as a JSON string) containing name:value pairs.
+Obviously, in addition to the data structures below, there are structures related to individual users and accounts. These are treated separately. The data structures here are the ones most likely to be exposed publicly (and to the front-end interface) via an API.
+
+### Common Fields
+All of the data structures below include an ID and most of them also include timestamps that track when an object was created or updated. These will not be indicated below.
+
+Many of the data structures below also include a field called 'Properties'. This is just a store (persisted as a JSON string) containing name:value pairs. Where included these will be listed below.
+
+# Organizations
+At the root of a site on the GBE platform is an organization for which we are presenting financial information, generally a municipal or county government. The information here is simple:
+
+* Name
+* Description
+* Properties
+
+# Accounts and Categories
+As in any accounting system, we want to separate information about the structure of the data from the data itself. This is accomplished by tying individual data items into a chart of accounts.
+
+## Chart of Accounts
+
+* Organization ID
+* Chart Name
+* Properties
+
+For now there is a single chart of accounts per organization.
 
 # Data Sets
 In order to present budget data for the public to view and interact with, we must be able to import a set of data provided by a government. This may range from a large collection of individual transactions to a very high-level summary by category of government spending or revenues. We will use 2 structures to describe everything in this range.
