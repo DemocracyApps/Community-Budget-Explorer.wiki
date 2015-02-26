@@ -26,6 +26,30 @@ As in any accounting system, we want to separate information about the structure
 
 For now there is a single chart of accounts per organization.
 
+## Account
+
+* Chart ID
+* Account Code
+* Account Name
+* Account Type
+* Properties
+
+The account type is an integer code for the standard account type categories (revenue, expense, asset, liability, equity, contra-account). 
+
+A data item may only have one account code.
+
+## Account Category
+* Name
+* Chart ID
+* Description
+* Properties
+
+# Account Category Value
+* Name
+* Code
+* Account Category ID
+* Properties
+
 # Data Sets
 In order to present budget data for the public to view and interact with, we must be able to import a set of data provided by a government. This may range from a large collection of individual transactions to a very high-level summary by category of government spending or revenues. We will use 2 structures to describe everything in this range.
 
