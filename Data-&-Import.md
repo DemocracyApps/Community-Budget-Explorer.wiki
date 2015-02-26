@@ -21,7 +21,6 @@ As in any accounting system, we want to separate information about the structure
 ## Chart of Accounts
 
 * Organization ID
-* Chart Name
 * Properties
 
 For now there is a single chart of accounts per organization.
