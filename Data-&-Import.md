@@ -1,6 +1,9 @@
 # Overview
 This page describes the key data structures that underlie the GBE. The goal here is a set of structures that are general enough that they can describe budget and other financial data from a wide range of government organizations while remaining simple enough to work with easily.
 
+### Properties
+Many of the data structures below include a field called 'Properties'. This is just a store (persisted as a JSON string) containing name:value pairs.
+
 # Data Sets
 In order to present budget data for the public to view and interact with, we must be able to import a set of data provided by a government. This may range from a large collection of individual transactions to a very high-level summary by category of government spending or revenues. We will use 2 structures to describe everything in this range.
 
@@ -11,10 +14,11 @@ This is an individual record, e.g., an actual or budget amount for a specific ac
 * Month
 * Day
 * Account ID
-* Category IDs*
+* Category IDs (see below)
 * Dataset ID
+* Properties
 
- (*) Datasets are associated with a chart of accounts that, among other things, defines the categories that are available and their "natural order". An individual data item has an array of ids that are in this natural order (rather than using a name:value pair approach).
+Most datasets tag data items with multiple categories so that the Category IDs above actually involve an array. There are various ways to handle this - in the current implementation we plan to store the first 3 as individual columns (to facilitate queries) and the remainder in a spill column with a JSON array string. The category types being referred to can be looked up via the category ID, but, as described below, the DataSet will establish the order to be used for the array.
 
 ###Canonical CSV Format
 The canonical CSV format for a set of data items consists of a (required) header row, optional parameter rows (any row after the header can contain a new set of parameters, but especially the second row to set parameters for the rest of the file, and an arbitrary number of data rows.
@@ -32,5 +36,5 @@ Parameter rows have 2 columns. The first contains the string "#GBE#", the second
 A parameter row may be occur on any row and will change settings for all subsequent rows.
 
 ## DataSet
-bla
+When a collection of 
 
