@@ -23,8 +23,8 @@ The numbers of categories, data items and additional properties are variable and
 
 The columns are as follows:
 * Account Code
-* <nCategories> Category Code columns (column labels specify category type) 
-* <nPeriods> Data item columns (column labels specify period)
+* _nCategories_ Category Code columns (column labels specify category type) 
+* _nPeriods_ Data item columns (column labels specify period)
 * Arbitrary number of additional-properties columns that will be stored as name:value pairs, with the name given by the column header.
 
 Parameter rows have 2 columns. The first contains the string "#GBE#", the second contains a JSON string with name:value pairs setting various parameters used in processing the file. For now the main parameters are _nCategories_ and _nPeriods_. Later we'll probably have things like whether accounts or categories should be created when unknown or ignored, or should cause an error. If no parameter row is set (and it's not set as part of the processing code, then the assumption is that both _nCategories_ and _nPeriods_ are 1.
