@@ -7,12 +7,12 @@ The client side is still mostly TBD.
 ##Import
 The first step is to import the data. The approach here is simple: design a set of "canonical" CSV formats for data to be imported and then build tools to convert arbitrary input data formats to that canonical one. To the extent possible, these tools will be built as commands in the Laravel command-line _artisan_ tool. Doing it this way ensures that integrating any of these data import tools later into the web interface is simply a question of wiring them up on the appropriate pages.
 
-Note that this (together with some of the organizational administrative side) is very simple ... not a lot of client-side ajaxy stuff. We leave that for the public-facing front end.
+Note that this (together with some of the organizational administrative side) is very simple ... without any client-side ajaxy stuff. We leave that for the public-facing front end.
 
 More [here](https://github.com/DemocracyApps/GBE/wiki/Data-&-Import).
 
 ##Data Cache/Repository (Server-Side)
-The strategy on the front-end of the application is to simply download all relevant and to work with it via Javascript in the browser rather than constantly going back to the server. If the underlying dataset is large (e.g., transaction-level data), then the client needs to be able to specify and the server needs to be able to produce a properly aggregated result set. Rather than build this directly into queries from the API, we'll route these through a server-side "cache" or repository (we probably won't actually cache anything initially). This repository will house the logic required to create aggregated datasets and deliver them to the API.
+The strategy on the front-end of the application is to simply download all relevant data and to work with it via Javascript in the browser rather than constantly going back to the server. If the underlying dataset is large (e.g., transaction-level data), then the client needs to be able to specify and the server needs to be able to produce a properly aggregated result set. Rather than build this directly into queries from the API, we'll route these through a server-side "cache" or repository (we probably won't actually cache anything initially). This repository will house the logic required to create aggregated datasets and deliver them to the API.
 
 Some aggregations will be required frequently and so it makes sense to perform the aggregation in advance and hold it ready (either in the cache or as a new derived dataset within the database). An obvious example would be annual or monthly aggregations from transaction data.
 
