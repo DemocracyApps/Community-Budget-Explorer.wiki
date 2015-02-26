@@ -1,5 +1,9 @@
 The architecture of the application reflects the flow of data to create and present data for a specific municipality. This is an active work in progress as of February 26, 2015.
 
+The server part of the application is built on Laravel and consists of four major pieces: data import (mostly command-line artisan commands), organization/project administration (a fairly simple traditional web interface), the front-end page server (probably mostly pretty simple templates with most of the interesting functionality built via Javascript), and an API used by the client to get the data.
+
+The client side is still mostly TBD.
+
 ##Import
 The first step is to import the data. The approach here is simple: design a set of "canonical" CSV formats for data to be imported and then build tools to convert arbitrary input data formats to that canonical one. To the extent possible, these tools will be built as commands in the Laravel command-line _artisan_ tool. Doing it this way ensures that integrating any of these data import tools later into the web interface is simply a question of wiring them up on the appropriate pages.
 
