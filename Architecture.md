@@ -3,6 +3,8 @@ The architecture of the application reflects the way a project for a specific mu
 ##Import
 The first step is to import the data. The approach here is simple: design a set of "canonical" CSV formats for data to be imported and then build tools to convert arbitrary input data formats to that canonical one. To the extent possible, these tools will be built as commands in the Laravel command-line _artisan_ tool. Doing it this way ensures that integrating any of these data import tools later into the web interface is simply a question of wiring them up on the appropriate pages.
 
+Note that this (together with some of the organizational administrative side) is very simple ... not a lot of client-side ajaxy stuff. We leave that for the public-facing front end.
+
 More [here](https://github.com/DemocracyApps/GBE/wiki/Data-&-Import).
 
 ##Data Cache/Repository (Server-Side)
@@ -20,5 +22,19 @@ The initial focus of the API is read-only access.
 The API must support querying both chart-of-account information (accounts, categories, etc.) and actual data with the ability to request date ranges and category aggregations.
 
 More [here](https://github.com/DemocracyApps/GBE/wiki/Public-Server-API).
+
+## Front End
+
+I have not thought this through as much, but I see it consisting of a few pieces.
+
+### Data Layer
+This is the part that communicates with the server API and responds to component requests for data. For example, the data layer in the client should do all the work around slicing and viewing data in different ways, doing any of the transpositions and aggregations required.
+
+### Data Transformations
+In general the actual data is typically stored on the server in terms of accounting categories, which are not necessarily a good way to present the data, which may be more around service areas or initiatives. Data transformations are mappings that may be applied on the client side to map one set of accounts and categories to a different set. While they will often be created by the governmental organization presenting the data, we want to be able to open up the ability to map the underlying data to different presentations to others (media, citizen groups, individuals).
+
+### Data Presentation Components
+I think we want to separate page layout and content from pieces of application that actually present the data (treemaps, bar charts, pie charts, data tables, etc.). These should all be componentized so that we can place them in the appropriate divs on a given page.
+
 
 
