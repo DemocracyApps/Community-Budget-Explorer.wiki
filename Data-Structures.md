@@ -5,7 +5,18 @@ This page describes the key data structures that underlie the GBE. The goal here
 In order to present budget data for the public to view and interact with, we must be able to import a set of data provided by a government. This may range from a large collection of individual transactions to a very high-level summary by category of government spending or revenues. We will use 2 structures to describe everything in this range.
 
 ## DataItem
-blah
+This is an individual record, e.g., an actual or budget amount for a specific account or even an individual transaction. 
+* Amount
+* Year
+* Month
+* Day
+* Account ID
+* Category IDs*
+* Dataset ID**
+
+ * asldkjf
+ ** laksjdflkasjdf
+
 
 ## DataSet
 bla
