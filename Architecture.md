@@ -2,7 +2,7 @@ The architecture of the application reflects the flow of data to create and pres
 
 The server part of the application is built on Laravel and consists of four major pieces: data import (mostly command-line artisan commands), organization/project administration (a fairly simple traditional web interface), the front-end page server (probably mostly pretty simple templates with most of the interesting functionality built via Javascript), and an API used by the client to get the data.
 
-The client side is still mostly TBD.
+The client side is still mostly TBD, but I've outlined some thoughts below.
 
 ##Import
 The first step is to import the data. The approach here is simple: design a set of "canonical" CSV formats for data to be imported and then build tools to convert arbitrary input data formats to that canonical one. To the extent possible, these tools will be built as commands in the Laravel command-line _artisan_ tool. Doing it this way ensures that integrating any of these data import tools later into the web interface is simply a question of wiring them up on the appropriate pages.
@@ -37,6 +37,13 @@ In general the actual data is typically stored on the server in terms of account
 
 ### Data Presentation Components
 I think we want to separate page layout and content from pieces of application that actually present the data (treemaps, bar charts, pie charts, data tables, etc.). These should all be componentized so that we can place them in the appropriate divs on a given page.
+
+I'm thinking react.js for the components at least. Here are some helpful links:
+* [React integration with Laravel via Elixir](https://www.npmjs.com/package/laravel-elixir-react)
+* [PHP React integration with Laravel](https://github.com/Cohros/laravel-reactjs)
+* Some React+D3 links: 
+** http://stackoverflow.com/questions/22053669/reactjs-with-d3js-treemap
+** http://10consulting.com/2014/02/19/d3-plus-reactjs-for-charting/
 
 ### Other Presentation Components
 A bit fuzzy right now, but we want to be able to present, e.g., budget highlights, links into details, etc. Will work this out later.
