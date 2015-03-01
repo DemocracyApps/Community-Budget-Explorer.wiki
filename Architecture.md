@@ -7,8 +7,6 @@ The client side is still mostly TBD.
 ##Import
 The first step is to import the data. The approach here is simple: design a set of "canonical" CSV formats for data to be imported and then build tools to convert arbitrary input data formats to that canonical one. To the extent possible, these tools will be built as commands in the Laravel command-line _artisan_ tool. Doing it this way ensures that integrating any of these data import tools later into the web interface is simply a question of wiring them up on the appropriate pages.
 
-Note that this (together with some of the organizational administrative side) is very simple ... without any client-side ajaxy stuff. We leave that for the public-facing front end.
-
 More [here](https://github.com/DemocracyApps/GBE/wiki/Data-&-Import).
 
 ##Data Cache/Repository (Server-Side)
