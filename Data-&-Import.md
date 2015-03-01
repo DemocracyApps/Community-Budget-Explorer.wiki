@@ -43,11 +43,13 @@ A data item may only have one account code.
 * Description
 * Properties
 
-# Account Category Value
+## Account Category Value
 * Name
 * Code
 * Account Category ID
 * Properties
+
+A data item can have values for multiple categories. As an example, a line item might have an account of office supplies along with categories for fund, department, division, project, etc.
 
 # Data Sets
 In order to present budget data for the public to view and interact with, we must be able to import a set of data provided by a government. This may range from a large collection of individual transactions to a very high-level summary by category of government spending or revenues. We will use 2 structures to describe everything in this range.
