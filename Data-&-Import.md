@@ -68,7 +68,7 @@ This is an individual record, e.g., an actual or budget amount for a specific ac
 Most datasets tag data items with multiple categories so that the Category IDs above actually involve an array. There are various ways to handle this - in the current implementation we plan to store the first 3 as individual columns (to facilitate queries) and the remainder in a spill column with a JSON array string. The category types being referred to can be looked up via the category ID, but, as described below, the DataSet will establish the order to be used for the array.
 
 ###Canonical CSV Format
-The canonical CSV format for a set of data items consists of a (required) header row, optional parameter rows (any row after the header can contain a new set of parameters, but especially the second row to set parameters for the rest of the file, and an arbitrary number of data rows.
+The canonical CSV format for a set of data items consists of a (required) header row, optional parameter rows (any row after the header can contain a new set of parameters, but especially the second row to set parameters for the rest of the file), and an arbitrary number of data rows.
 
 The numbers of categories, data items and additional properties are variable and must be set either in the code that processes a data file or on one of the parameter rows
 
