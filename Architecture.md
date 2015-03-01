@@ -42,8 +42,8 @@ I'm thinking react.js for the components at least. Here are some helpful links:
 * [React integration with Laravel via Elixir](https://www.npmjs.com/package/laravel-elixir-react)
 * [PHP React integration with Laravel](https://github.com/Cohros/laravel-reactjs)
 * Some React+D3 links: 
-** http://stackoverflow.com/questions/22053669/reactjs-with-d3js-treemap
-** http://10consulting.com/2014/02/19/d3-plus-reactjs-for-charting/
+  * http://stackoverflow.com/questions/22053669/reactjs-with-d3js-treemap
+  * http://10consulting.com/2014/02/19/d3-plus-reactjs-for-charting/
 
 ### Other Presentation Components
 A bit fuzzy right now, but we want to be able to present, e.g., budget highlights, links into details, etc. Will work this out later.
