@@ -1,11 +1,11 @@
 # Welcome to the GBE wiki!
 This project is in active development. If you are interested in helping or just following what's going on, head over to [Open Budgets Project Discussion List](https://groups.google.com/forum/?hl=en#!forum/open-budgets-project).
 
-## Purpose
+# Purpose
 
 Build on the 2014 success of the [Asheville Budget Site](http://www.avlbudget.org) to offer a low-cost software-as-a-service version available not only to larger cities, but also to smaller municipalities and counties that have neither the IT staff nor the local developer community to pull it off by themselves.
 
-## Work to be done
+# Work to be done
 
 The problem breaks down into four basic pieces:
 
