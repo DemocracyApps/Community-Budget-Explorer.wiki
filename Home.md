@@ -9,10 +9,10 @@ Build on the 2014 success of the [Asheville Budget Site](http://www.avlbudget.or
 
 The problem breaks down into four basic pieces:
 
-# Processing the raw data into a form that is usable by the platform
-# Project setup and administration (per government organization)
-# Delivering data from the server to the front-end application
-# The front-end budget application itself
+1. Processing the raw data into a form that is usable by the platform
+2. Project setup and administration (per government organization)
+3. Delivering data from the server to the front-end application
+4. The front-end budget application itself
 
 Note that we could have encapsulated 3 and 4 into a single "budget application" piece. Breaking them up is deliberate, for reasons discussed below.
 
