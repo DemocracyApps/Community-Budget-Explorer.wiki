@@ -17,7 +17,12 @@ The problem breaks down into four basic pieces:
 We'll outline the problem and approach for each of these briefly below and link to the corresponding detailed section.
 
 ### Processing Raw Data
-xx
+This is what makes providing this service expensive, so it's vital that we develop good tools for working with the raw spreadsheets, APIs, etc. in order to minimize the human time required to process things into the system.
+
+Our basic approach here is to design a set of "canonical" CSV formats that we can import and then build tools to convert raw files into those canonical formats.
+
+See sections on [core data objects](Core-Data-Objects) and on [input processing](Input-Processing)
+
 
 ### Project Setup & Administration
 xx
