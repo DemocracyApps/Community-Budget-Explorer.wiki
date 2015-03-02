@@ -11,6 +11,7 @@ The problem breaks down into three basic pieces:
 * Processing the raw data into a form that is usable by the platform
 * Setting up a project for a government organization
 * The budget application itself, which has a combination of static and interactive content
+
 That's it.
 
 * [Architecture](https://github.com/DemocracyApps/GBE/wiki/Architecture)
