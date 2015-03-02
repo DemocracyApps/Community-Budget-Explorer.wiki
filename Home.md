@@ -13,7 +13,6 @@ The problem breaks down into three basic pieces:
 * The budget application itself, which has a combination of static and interactive content
 
 
-
 * [Architecture](https://github.com/DemocracyApps/GBE/wiki/Architecture)
 * [Data & Input ](https://github.com/DemocracyApps/GBE/wiki/Data-&-Import)
 * [Public Server API](https://github.com/DemocracyApps/GBE/wiki/Public-Server-API)
