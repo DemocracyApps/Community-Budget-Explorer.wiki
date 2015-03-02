@@ -11,10 +11,22 @@ The problem breaks down into four basic pieces:
 
 1. Processing the raw data into a form that is usable by the platform
 2. Project setup and administration (per government organization)
-3. Delivering data from the server to the front-end application
+3. Delivering data from the server to the front-end application (the client-server API)
 4. The front-end budget application itself
 
+## Processing Raw Data
+xx
+
+## Project Setup & Administration
+xx
+
+## Client-Server API
+xx
 Note that we could have encapsulated 3 and 4 into a single "budget application" piece. Breaking them up is deliberate, for reasons discussed below.
+## Budget Application Front End
+xx
+
+
 
 * [Architecture](https://github.com/DemocracyApps/GBE/wiki/Architecture)
 * [Data & Input ](https://github.com/DemocracyApps/GBE/wiki/Data-&-Import)
