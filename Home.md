@@ -7,12 +7,14 @@ Build on the 2014 success of the [Asheville Budget Site](http://www.avlbudget.or
 
 ## Work to be done
 
-The problem breaks down into three basic pieces:
-* Processing the raw data into a form that is usable by the platform
-* Setting up a project for a government organization
-* The budget application itself, which has a combination of static and interactive content
+The problem breaks down into four basic pieces:
 
-That's it.
+# Processing the raw data into a form that is usable by the platform
+# Project setup and administration (per government organization)
+# Delivering data from the server to the front-end application
+# The front-end budget application itself
+
+Note that we could have encapsulated 3 and 4 into a single "budget application" piece. Breaking them up is deliberate, for reasons discussed below.
 
 * [Architecture](https://github.com/DemocracyApps/GBE/wiki/Architecture)
 * [Data & Input ](https://github.com/DemocracyApps/GBE/wiki/Data-&-Import)
