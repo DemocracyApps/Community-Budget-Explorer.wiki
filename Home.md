@@ -2,7 +2,8 @@
 This project is in active development. If you are interested in helping or just following what's going on, head over to [Open Budgets Project Discussion List](https://groups.google.com/forum/?hl=en#!forum/open-budgets-project).
 
 ### Wiki Organization
-* [Purpose](Home#Purpose)
+* [Purpose](https://github.com/DemocracyApps/GBE/wiki#purpose)
+* [Work To Be Done](https://github.com/DemocracyApps/GBE/wiki#work-to-be-done)
 * Other Sections
   * [Core Data Objects] (Core-Data-Objects)
   * [Public Server API](Public-Server-API)
