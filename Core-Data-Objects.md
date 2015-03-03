@@ -1,14 +1,12 @@
 # Overview
-This page describes the key data structures that underlie the GBE. The goal here is a set of structures that are general enough that they can describe budget and other financial data from a wide range of government organizations while remaining simple enough to work with easily.
-
-Obviously, in addition to the data structures below, there are structures related to individual users and accounts. These are treated separately. The data structures here are the ones most likely to be exposed publicly (and to the front-end interface) via an API.
+This page describes the key data objects that the GBE works with (and that get exposed via the API). Our goal is a set of structures that are general enough to describe budget and spending data from a wide range of government organizations while remaining simple enough to work with easily.
 
 ### Common Fields
-All of the data structures below include an ID and most of them also include timestamps that track when an object was created or updated. These will not be indicated below.
+All of the objects below include an ID and most of them also include timestamps that track creation and last-update times. These will not be indicated below.
 
-Many of the data structures below also include a field called 'Properties'. This is just a store (persisted as a JSON string) containing name:value pairs. Where included these will be listed below.
+Many of the objects also include a field called 'Properties'. This is just a name:value store (persisted as a JSON string). Where included these will be listed below.
 
-# Organizations
+# Organization
 At the root of a site on the GBE platform is an organization for which we are presenting financial information, generally a municipal or county government. The information here is simple:
 
 * Name
@@ -23,7 +21,7 @@ As in any accounting system, we want to separate information about the structure
 * Organization ID
 * Properties
 
-For now there is a single chart of accounts per organization.
+An organization can have more than one chart of accounts - this is necessary to handle changes from year to year. However, there must always be one designated as the default. Perhaps this can be done via a property on the organization? TBD.
 
 ## Account
 
@@ -50,6 +48,24 @@ A data item may only have one account code.
 * Properties
 
 A data item can have values for multiple categories. As an example, a line item might have an account of office supplies along with categories for fund, department, division, project, etc.
+
+## Chart Transformations
+When a set of data is uploaded, it is tightly coupled to a specific chart of accounts. However, two circumstances may demand that we be able to map that data to a different set of accounts and categories. One is simply the fact that the chart of accounts can change over time and it may be desireable to remap certain accounts or category values to current ones. The second is that accounting categories are rarely an intuitive way to present financial data to non-accounting professionals, especially the public. Most organizations will want to map the underlying data to, for example, a service area perspective, or one oriented around initiatives. It may even be used by third parties such as media organizations.
+
+The chart transformation services that purpose. It uses 2 data objects:
+
+### Chart Transformation
+This is just the container object for the set of transformations with the following simple fields:
+* Name
+* Properties
+
+### Account Transformation
+These are the instructions that actually define the mapping, with the following fields
+* Chart Transformation ID
+* From ID - the ID of the account that we are mapping from. If blank, this instruction gives the default account to map to (subject to the type constraint below).
+* To ID - the ID of the account that we are mapping to.
+* Percent - an integer representing the percentage split into the To account from the From account. The sum of all percentages for this From ID must be no greater than 100 (if less, the remainder maps to the default To account)
+* Type - if the From ID is blank, this instruction is applied only to From accounts with this type.
 
 # Data Sets
 In order to present budget data for the public to view and interact with, we must be able to import a set of data provided by a government. This may range from a large collection of individual transactions to a very high-level summary by category of government spending or revenues. We will use 2 structures to describe everything in this range.
