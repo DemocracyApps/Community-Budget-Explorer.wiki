@@ -26,11 +26,10 @@ See sections on [core data objects](Core-Data-Objects) and on [input processing]
 ### Project Setup & Administration
 There needs to be a fairly simple administrative interface that allows users to create an organization (e.g., a municipal government), configure/import chart-of-accounts information, configure presentation options and import data. 
 
-More on this 
+More on this in the section on [Administration](Administration).
 
 ### Client-Server API
-xx
-Note that we could have encapsulated 3 and 4 into a single "budget application" piece. Breaking them up is deliberate, for reasons discussed below.
+Our plan is to use a REST-based API as the primary method for getting data between the front-end and the server. Besides making it easier to develop and test the server and client sides of the application independently, this opens the possibility for other applications to be built off the same server. In fact, our hope is to collaborate with other organizations on the API specification so that data can be shared for inter-municipal and inter-regional comparison, even if the data resides on different instances of this platform or on similar platforms developed by others (we have started a collaboration with one other organization at [Open Community Finance Collaborative](http://www.opencfc.org)).
 
 ### Budget Application Front End
 xx
