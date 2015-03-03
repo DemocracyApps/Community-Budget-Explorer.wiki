@@ -2,11 +2,13 @@
 This project is in active development. If you are interested in helping or just following what's going on, head over to [Open Budgets Project Discussion List](https://groups.google.com/forum/?hl=en#!forum/open-budgets-project).
 
 ### Wiki Organization
-* [Core Data Objects] (Core-Data-Objects)
-* [Public Server API](Public-Server-API)
-* [Input Processing](Input-Processing)
-* [Application Front End](Application-Front-End)
-* [Administration](Administration)
+* [Purpose](Home#Purpose)
+* Other Sections
+  * [Core Data Objects] (Core-Data-Objects)
+  * [Public Server API](Public-Server-API)
+  * [Input Processing](Input-Processing)
+  * [Application Front End](Application-Front-End)
+  * [Administration](Administration)
 
 ## Purpose
 
