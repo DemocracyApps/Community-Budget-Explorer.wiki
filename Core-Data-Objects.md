@@ -75,40 +75,39 @@ This is one of the most critical data design decisions - the definition of a dat
 
 A DataSet has two key parameters: granularity and extent.
 
-**Granularity** is the extent of the time bucket associated with a single data item. It can be a day, a month or a year and it is uniform for all items within the dataset (i.e., you can't have an item that represents office supplies expense in January and an item that represents phone expense for the year in the same dataset). Having multiple entries for the same period on the same account is allowed (that is how transaction data would be handled, for example), but is probably not common.
+**Granularity** is the extent of the time bucket associated with a single data item. It can be a day, a month or a year and it is uniform for all items within the dataset (i.e., you can't have an item that represents January office supplies expense in a dataset with year or day granularity). Having multiple entries for the same period on the same account+categories combination is allowed (that is how transaction data would be handled, for example), but is probably not common.
 
 **Extent** is the time period within which all items in the data set fall. It can be a (specific) day, month or year. The only constraint is that the extent can't cover a period less than the granularity of the dataset.
 
 As a specific example, the Asheville budget data has *granularity = extent = 1 year*.
 
-
-A DataSet connects all the items associated with a single uploaded dataset, tying them into a specific chart of accounts and organization, and making it easy to replace with updated data. The DataSet structure contains at least the following fields:
+So with that introduction, here are the fields associated with a DataSet:
 
 * Organization ID
 * Chart of Accounts ID
-* Granularity (Annual, Monthly, or Daily - of course daily data may contain multiple transactions, but we don't track by time)
-* Earliest Date
-* Latest Date
+* Granularity (Day, Month or Year)
+* Extent (this may only be defined up to the granularity, e.g., if granularity is Year, then the month and day of the extent must be blank).
+  * Year
+  * Month
+  * Day
 * Description
-* Created at date/time
-* Modified date/time
 * Properties
 * Category Order (an array of category type IDs in the order categories appear in the dataset).
 
-The category order field is a compromise between the amount of information required for individual data items and over-rigidity if we were to specify order at the chart of accounts level (which would make it very hard to change the default order of categories). In the vast majority of cases a dataset will be replaced rather than updated and so there's no need to worry about how to change the order of categories.
-
-
+Defining the category order field here is a compromise. We want to be able to just store a list of IDs for individual data items. We could specify this at the chart of accounts level, but that makes the system over-rigid. In the vast majority of cases a dataset will be replaced rather than updated and so there's no need to worry about how to change the order of categories.
 
 ## DataItem
-This is an individual record, e.g., an actual or budget amount for a specific account. It could even be an individual transaction, although that is not our focus here.
+This is an individual record, e.g., an actual or budget amount for a specific account in a specific period. It could even be an individual transaction, although that is not our focus here.
+* Dataset ID
 * Amount
 * Year
 * Month
 * Day
 * Account ID
 * Category IDs (see below)
-* Dataset ID
 * Properties
 
-Most datasets tag data items with multiple categories so that the Category IDs above actually involve an array. There are various ways to handle this - in the current implementation we plan to store the first 3 as individual columns (to facilitate queries) and the remainder in a spill column with a JSON array string. The category types being referred to can be looked up via the category ID, but, as described below, the DataSet will establish the order to be used for the array.
+As noted above, the Year/Month/Day specification is limited by the granularity.
+
+Most datasets tag data items with multiple categories so that the Category IDs above actually involve an array. There are various ways to handle this - in the current implementation we plan to store the first 3 as individual columns (to facilitate queries) and the remainder in a spill column with a JSON array string. The category types being referred to can be looked up via the category ID, but, as described above, the DataSet establishs the order to be used for the array.
 
