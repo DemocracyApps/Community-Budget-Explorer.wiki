@@ -3,4 +3,10 @@ The public server API will be used both to deliver data to the front-end budget 
 
 Without getting into much detail right now, the API will be able to operate in both authenticated and non-authenticated modes, although the latter will probably have some throttling and some operations may not be available (certainly not any operations pertaining to account administration). Ideally we'll use some sort of OAUTH authentication over SSL, but initially we may just use basic authentication over SSL.
 
-Routes for the api will be of the form *<u>servername</u>/api/v1/<u>resource name</u>*
+Routes for the api will be of the form *Server URL/api/Version Number/Resource Name*, with the standard combination of URL conventions and HTTP verbs to offer *index, create, store, show, edit, update and destroy* functions. 
+
+At the very least we will offer these for all the data objects defined in [Core Data Objects](Core-Data-Objects). We need to come up with a simple syntax as well for at least the following:
+* Get datasets for a range of periods (e.g., 2012-2015)
+* Force aggregation of all but a subset of categories (including the ability to suppress account-level details).
+
+
