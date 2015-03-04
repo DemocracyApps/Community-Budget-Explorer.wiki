@@ -70,20 +70,18 @@ These are the instructions that actually define the mapping, with the following 
 # Data Sets
 In order to present budget data for the public to view and interact with, we must be able to import a set of data provided by a government. This may range from a large collection of individual transactions to a very high-level summary by category of government spending or revenues. We will use 2 structures to describe everything in this range.
 
-## DataItem
-This is an individual record, e.g., an actual or budget amount for a specific account or even an individual transaction. 
-* Amount
-* Year
-* Month
-* Day
-* Account ID
-* Category IDs (see below)
-* Dataset ID
-* Properties
-
-Most datasets tag data items with multiple categories so that the Category IDs above actually involve an array. There are various ways to handle this - in the current implementation we plan to store the first 3 as individual columns (to facilitate queries) and the remainder in a spill column with a JSON array string. The category types being referred to can be looked up via the category ID, but, as described below, the DataSet will establish the order to be used for the array.
-
 ## DataSet
+This is one of the most critical data design decisions - the definition of a dataset has significant consequences for what's easy or hard to do in the system. I think the definition here is a good approach, but it needs some additional scrutiny.
+
+A DataSet has two key parameters: granularity and extent.
+
+**Granularity** is the extent of the time bucket associated with a single data item. It can be a day, a month or a year and it is uniform for all items within the dataset (i.e., you can't have an item that represents office supplies expense in January and an item that represents phone expense for the year in the same dataset). Having multiple entries for the same period on the same account is allowed (that is how transaction data would be handled, for example), but is probably not common.
+
+**Extent** is the time period within which all items in the data set fall. It can be a (specific) day, month or year. The only constraint is that the extent can't cover a period less than the granularity of the dataset.
+
+As a specific example, the Asheville budget data has *granularity = extent = 1 year*.
+
+
 A DataSet connects all the items associated with a single uploaded dataset, tying them into a specific chart of accounts and organization, and making it easy to replace with updated data. The DataSet structure contains at least the following fields:
 
 * Organization ID
@@ -99,4 +97,18 @@ A DataSet connects all the items associated with a single uploaded dataset, tyin
 
 The category order field is a compromise between the amount of information required for individual data items and over-rigidity if we were to specify order at the chart of accounts level (which would make it very hard to change the default order of categories). In the vast majority of cases a dataset will be replaced rather than updated and so there's no need to worry about how to change the order of categories.
 
+
+
+## DataItem
+This is an individual record, e.g., an actual or budget amount for a specific account. It could even be an individual transaction, although that is not our focus here.
+* Amount
+* Year
+* Month
+* Day
+* Account ID
+* Category IDs (see below)
+* Dataset ID
+* Properties
+
+Most datasets tag data items with multiple categories so that the Category IDs above actually involve an array. There are various ways to handle this - in the current implementation we plan to store the first 3 as individual columns (to facilitate queries) and the remainder in a spill column with a JSON array string. The category types being referred to can be looked up via the category ID, but, as described below, the DataSet will establish the order to be used for the array.
 
