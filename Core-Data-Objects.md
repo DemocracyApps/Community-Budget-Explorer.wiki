@@ -104,6 +104,7 @@ Defining the category order field here is a compromise. We want to be able to ju
 ## DataItem
 This is an individual record, e.g., an actual or budget amount for a specific account in a specific period. It could even be an individual transaction, although that is not our focus here.
 * Dataset ID
+* Group
 * Amount
 * Year
 * Month
@@ -111,6 +112,8 @@ This is an individual record, e.g., an actual or budget amount for a specific ac
 * Account ID
 * Category IDs (see below)
 * Properties
+
+The *group* parameter associates a set of dataitems as belonging to a single import - if another import were to be done with the same group id, it would replace rather than be added to an existing set. This is important because a full dataset (e.g., the 2015 budget) may actually be loaded in pieces (e.g., fund by fund in Asheville). We need to be able to do the piecemeal loading, but also have the ability to replace one of the pieces, if needed.
 
 As noted above, the Year/Month/Day specification is limited by the granularity.
 
