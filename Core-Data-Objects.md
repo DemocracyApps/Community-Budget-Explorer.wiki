@@ -73,7 +73,7 @@ In order to present budget data for the public to view and interact with, we mus
 ## DataSet
 This is one of the most critical data design decisions - the definition of a dataset has significant consequences for what's easy or hard to do in the system. I think the definition here is a good approach, but it needs some additional scrutiny.
 
-A DataSet has two key parameters: granularity and extent.
+A DataSet has three key parameters: granularity, extent and type.
 
 **Granularity** is the extent of the time bucket associated with a single data item. It can be a day, a month or a year and it is uniform for all items within the dataset (i.e., you can't have an item that represents January office supplies expense in a dataset with year or day granularity). Having multiple entries for the same period on the same account+categories combination is allowed (that is how transaction data would be handled, for example), but is probably not common.
 
@@ -81,10 +81,15 @@ A DataSet has two key parameters: granularity and extent.
 
 As a specific example, the Asheville budget data has *granularity = extent = 1 year*.
 
+**Type** is a further parameter that can distinguish two datasets with the same granularity and extent. A common example would be "actual" versus "budget".
+
+It is important to note that *the type, granularity and extent collectively constitute a unique identifier for a dataset within a given organization*. Perhaps later we'll need to add a parameter (project, dept, etc.), but for now it'll do.
+
 So with that introduction, here are the fields associated with a DataSet:
 
 * Organization ID
 * Chart of Accounts ID
+* Type
 * Granularity (Day, Month or Year)
 * Extent (this may only be defined up to the granularity, e.g., if granularity is Year, then the month and day of the extent must be blank).
   * Year
