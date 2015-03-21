@@ -5,21 +5,43 @@ Version 1 of the API is quite simple. There is no authentication and it only sup
 
 | **URL**           | **Response** |
 |:------------- |:------------- |
-| /organizations            | List of organizations |
-| /organizations/_OrgId_    | Details of organization with id {OrgId}  |
-| /organizations/_OrgId_/accounts  | List of all accounts used by organization {OrgId} |
-| /organizations/_OrgId_/accounts/{AcctId}  | Details of account {AcctId} |
-| /organizations/_OrgId_/categories  | List of all account categories used by organization {OrgId} |
-| /organizations/_OrgId_/categories/{CatId}  | Details of category {CatId}, including all values |
-| /organizations/_OrgId_/datasets  | List of all datasets available for organization {OrgId} |
-| /organizations/_OrgId_/datasets/{SetId}  | Details of dataset {SetId}, including all line item entries |
+| /api/v1/organizations            | List of organizations |
+| /api/v1/organizations/_OrgId_    | Details of organization with id _OrgId_  |
+| /api/v1/organizations/_OrgId_/accounts  | List of all accounts used by organization _OrgId_ |
+| /api/v1/organizations/_OrgId_/accounts/_AcctId_  | Details of account _AcctId_ |
+| /api/v1/organizations/_OrgId_/categories  | List of all account categories used by organization _OrgId_ |
+| /api/v1/organizations/_OrgId_/categories/_CatId_  | Details of category _CatId_, including all values |
+| /api/v1/organizations/_OrgId_/datasets  | List of all datasets available for organization _OrgId_ |
+| /api/v1/organizations/_OrgId_/datasets/_SetId_  | Details of dataset _SetId_, including all line item entries |
 
-Without getting into much detail right now, the API will be able to operate in both authenticated and non-authenticated modes, although the latter will probably have some throttling and some operations may not be available (certainly not any operations pertaining to account administration). Ideally we'll use some sort of OAUTH authentication over SSL, but initially we may just use basic authentication over SSL.
+All responses are JSON objects. All have "message" and a "status_code" members. If the request is successful it will also have a "data" member containing the result. If it is unsuccessful it will instead have an "error" member, which may contain additional detail (in fact it doesn't have more than the message and status code right now). 
 
-Routes for the api will be of the form *Server URL/api/Version Number/Resource Name*, with the standard combination of URL conventions and HTTP verbs to offer *index, create, store, show, edit, update and destroy* functions. This is very simple to implement in Laravel and I have a pretty decent set of helper functions already done [here](https://github.com/DemocracyApps/CNP/blob/master/app/Http/Controllers/APIController.php), which I'll pull over soon.
+Here is a successful return for /organizations/1:
 
-At the very least we will offer these for all the data objects defined in [Core Data Objects](Core-Data-Objects). We need to come up with a simple syntax as well for at least the following:
-* Get datasets for a range of periods (e.g., 2012-2015)
-* Force aggregation of all but a subset of categories (including the ability to suppress account-level details).
+     {
+          "message": "Organization Asheville City Government",
+          "status_code": 200,
+          "data": {
+               "id": 1,
+               "name": "Asheville City Government",
+               "description": null
+          }
+     }
 
+And here is an error return for /organizations/2:
+
+     {
+          "message": "No such organization",
+
+          "status_code": 404,
+          "error": {
+               "message": "No such organization",
+               "status_code": 404
+          },
+          "data": null
+     }
+
+Simply trying each of the routes on a server that has been seeded will give you a sense of what the actual data is.
+
+Datasets are a bit more complicated than the other information returned. Each line item in a dataset (potentially) 
 
