@@ -1,7 +1,9 @@
 # Overview
 The public server API will be used both to deliver data to the front-end budget application and as a way to exchange data with other servers. 
 
-Version 1 of the API is quite simple. There is no authentication and it only supports retrieving data (GET requests). The following routes are supported:
+Version 1 of the API is quite simple. There is no authentication and it only supports retrieving data (GET requests). There is also no paging, although that will probably need to be added soon.
+
+The following routes are supported:
 
 | **URL**           | **Response** |
 |:------------- |:------------- |
