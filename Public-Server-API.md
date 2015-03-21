@@ -148,5 +148,14 @@ In order to determine the actual names of the accounts and categories, you would
 
 # Getting Started
 
-To get started, use the API to determine the organization ID and the IDs of the datasets you are interested in. If you are working with the seeded data, the ID of the City of Asheville organization is 1 and there are 5 datasets (2010-2014) with IDs 1-5.
+To get started, use the API to determine the organization ID and the IDs of the datasets you are interested in. If you are working with the seeded data, the ID of the City of Asheville organization is 1 and there are 5 datasets (2010-2014) with IDs 1-5. So, if you want to work with the 2014 Adopted Budget expense data, the request is:
+
+     /api/v1/organizations/1/datasets/1?type=expense
+
+That will give you all the relevant data with all the relevant category and account hierarchy.
+
+To deal with all 5 years of data, modify to:
+
+     /api/v1/organizations/1/datasets/1,2,3,4,5?type=expense
+
 
