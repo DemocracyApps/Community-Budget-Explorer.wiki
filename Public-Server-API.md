@@ -3,6 +3,8 @@ The public server API will be used both to deliver data to the front-end budget 
 
 Version 1 of the API is quite simple. There is no authentication and it only supports retrieving data (GET requests). There is also no paging, although that will probably need to be added soon.
 
+# Routes & Response Structure
+
 The following routes are supported:
 
 | **URL**           | **Response** |
@@ -45,5 +47,12 @@ And here is an error return for /organizations/2:
 
 Simply trying each of the routes on a server that has been seeded will give you a sense of what the actual data is.
 
+# Dataset Options
+
 Datasets are a bit more complicated than the other information returned. Each line item in a dataset (potentially) 
+
+
+# Getting Started
+
+To get started, use the API to determine the organization ID and the IDs of the datasets you are interested in. If you are working with the seeded data, the ID of the City of Asheville organization is 1 and there are 5 datasets (2010-2014) with IDs 1-5.
 
