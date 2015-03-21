@@ -16,7 +16,7 @@ The following routes are supported:
 | /api/v1/organizations/_OrgId_/categories  | List of all account categories used by organization _OrgId_ |
 | /api/v1/organizations/_OrgId_/categories/_CatId_  | Details of category _CatId_, including all values |
 | /api/v1/organizations/_OrgId_/datasets  | List of all datasets available for organization _OrgId_ |
-| /api/v1/organizations/_OrgId_/datasets/_SetId_  | Details of dataset _SetId_, including all line item entries |
+| /api/v1/organizations/_OrgId_/datasets/_SetId_  | Details of dataset _SetId_, including all line item entries. See more details below. |
 
 All responses are JSON objects. All have "message" and a "status_code" members. If the request is successful it will also have a "data" member containing the result. If it is unsuccessful it will instead have an "error" member, which may contain additional detail (in fact it doesn't have more than the message and status code right now). 
 
@@ -49,7 +49,49 @@ Simply trying each of the routes on a server that has been seeded will give you 
 
 # Dataset Options
 
-Datasets are a bit more complicated than the other information returned. Each line item in a dataset (potentially) 
+Datasets are the main point of this API and so it shouldn't be surprising that they are more complicated and have more options. 
+
+The specification of the route in the table above is slightly oversimplified. In fact, the last part of the path can be a dataset ID or it can be a comma-separated list of dataset IDs, e.g., 
+
+     /api/v1/organizations/1/datasets/2,5
+
+will return two full datasets. 
+
+Here is the first part of the response to /api/v1/organizations/1/datasets/5. Note that, even if only a single dataset is requested, the data section contains an array, so that the format is identical for single datasets and multiple ones.
+
+     {
+          "message": "Some message",
+          "status_code": 200,
+          "data": [
+             {
+                "id": 5,
+                "name": "2010 Actuals",
+                "type": "actual",
+                "granularity": "Year",
+                "year": 2010,
+                "month": null,
+                "day": null,
+                "description": null,
+                "categoryIdentifiers": [
+                    "Fund",
+                    "Department",
+                    "Division",
+                    "Function",
+                    "Cost Center",
+                 ]
+                "items": [
+                    {
+                       "account": "Compensation - Temp\/Seasonal"
+                       "categories": [
+                          "General Fund"
+                          "Administration Services Dept"
+                          "Governing Body Division"
+                          "General Government"
+                          "No Cost Center"
+                       ]
+                       "amount": "-4725.00"
+                   },
+                    ...
 
 
 # Getting Started
