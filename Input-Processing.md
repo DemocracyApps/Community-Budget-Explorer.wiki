@@ -15,17 +15,22 @@ Each instruction consists of the name of a command to apply, a specification to 
 The following commands have been implemented:
 
 ### Select
+Select uses the given regular expression to select lines of input that are to be passed through to the output.
 
 ### Discard
+Discard uses the given regular expression to select lines of input that are to be dropped from the output.
 
 ### Transform
+Transform uses the given regular expression pattern to select lines of input and then applies the replacement pattern to generate the transformed output. 
 
 ### Merge
+Merge uses the given regular expression pattern to select a line together with a specified number of lines before and after it. A _select_ specification (not the same as the command) then details which of those lines are to be merged and in what order using a specified "glue" string. Most useful when combined with Transforms, as described next.
 
 ### MergeTransform
+MergeTransform combines the merge command with a set of transformations to be applied to each of the selected lines before they are merged.
 
 ### PluckColumns
-
+PluckColumns specifies which columns of each incoming CSV line are to be retained and in what order they are to be output.
 
 
 # The Canonical Formats
