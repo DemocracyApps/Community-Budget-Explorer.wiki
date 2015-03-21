@@ -39,9 +39,10 @@ There needs to be a fairly simple administrative interface that allows users to 
 More on this in the section on [Administration](Administration).
 
 ### Client-Server API
-Our plan is to use a REST-based API as the primary method for getting data between the front-end and the server. Besides making it easier to develop and test the server and client sides of the application independently, this opens the possibility for other applications to be built off the same server. In fact, our hope is to collaborate with other organizations on the API specification so that data can be shared for inter-municipal and inter-regional comparison, even if the data resides on different instances of this platform or on similar platforms developed by others (we have started a collaboration with one other organization at [Open Community Finance Collaborative](http://www.opencfc.org)).
 
-More on this in the [Public Server API](Public-Server-API) section.
+A basic API has been implemented and has been documented in the [Public Server API](Public-Server-API) section. This API serves a double purpose. It will be the primary method for getting data between the front-end and the server, which makes it easier to develop and test the server and client sides of the application independently. 
+
+It is also intended to allow data to be shared between different servers. In fact, our hope is to collaborate with other organizations on the API specification so that data can be shared for inter-municipal and inter-regional comparison, even if the data resides on different instances of this platform or on similar platforms developed by others (we have started a collaboration with one other organization at [Open Community Finance Collaborative](http://www.opencfc.org)).
 
 ### Budget Application Front End
 We are only beginning to think this through, but the hope is that the bulk of the front-end functionality be delivered through relatively independent components that can be placed on pages presented to the user. The goal here is (a) to make it easier for components to be developed independently of the rest of the platform, (b) make it easier for different projects to create at least somewhat different presentations of the underlying data, and (c) make the platform easier to extend.
