@@ -3,16 +3,16 @@ The public server API will be used both to deliver data to the front-end budget 
 
 Version 1 of the API is quite simple. There is no authentication and it only supports retrieving data (GET requests). The following routes are supported:
 
-     | URL           | Response |
-     | ------------- | ------------- |
-     | /organizations            | List of organizations |
-     | /organizations/{OrgId}    | Details of organization with id {OrgId}  |
-     | /organizations/{OrgId}/accounts  | List of all accounts used by organization {OrgId} |
-     | /organizations/{OrgId}/accounts/{AcctId}  | Details of account {AcctId} |
-     | /organizations/{OrgId}/categories  | List of all account categories used by organization {OrgId} |
-     | /organizations/{OrgId}/categories/{CatId}  | Details of category {CatId}, including all values |
-     | /organizations/{OrgId}/datasets  | List of all datasets available for organization {OrgId} |
-     | /organizations/{OrgId}/datasets/{SetId}  | Details of dataset {SetId}, including all line item entries |
+| URL           | Response |
+|------------- | ------------- |
+| /organizations            | List of organizations |
+| /organizations/{OrgId}    | Details of organization with id {OrgId}  |
+| /organizations/{OrgId}/accounts  | List of all accounts used by organization {OrgId} |
+| /organizations/{OrgId}/accounts/{AcctId}  | Details of account {AcctId} |
+| /organizations/{OrgId}/categories  | List of all account categories used by organization {OrgId} |
+| /organizations/{OrgId}/categories/{CatId}  | Details of category {CatId}, including all values |
+| /organizations/{OrgId}/datasets  | List of all datasets available for organization {OrgId} |
+| /organizations/{OrgId}/datasets/{SetId}  | Details of dataset {SetId}, including all line item entries |
 
 Without getting into much detail right now, the API will be able to operate in both authenticated and non-authenticated modes, although the latter will probably have some throttling and some operations may not be available (certainly not any operations pertaining to account administration). Ideally we'll use some sort of OAUTH authentication over SSL, but initially we may just use basic authentication over SSL.
 
