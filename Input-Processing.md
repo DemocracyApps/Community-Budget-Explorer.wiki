@@ -4,6 +4,8 @@ Converting the raw data provided by a government organization into a form that c
 Our basic approach here is to design a set of "canonical" CSV formats that we can import into the platform and then to build tools to convert raw files into those canonical formats. 
 
 # The Tool
+We have implemented our data conversion utilities by adding a _gb:process_ command to Laravel's artisan command-line tool. The _gb:process_ command takes an input file, an output file and a JSON instruction file. Examples of both the data files and the instruction files can be found in the [sample_data directory](https://github.com/DemocracyApps/GBE/tree/master/sample_data/AVL2014) in the repository.
+
 
 # The Canonical Formats
 
