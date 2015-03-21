@@ -3,8 +3,8 @@ The public server API will be used both to deliver data to the front-end budget 
 
 Version 1 of the API is quite simple. There is no authentication and it only supports retrieving data (GET requests). The following routes are supported:
 
-| URL           | Response |
-|------------- | ------------- |
+| **URL**           | **Response** |
+|:------------- |:------------- |
 | /organizations            | List of organizations |
 | /organizations/{OrgId}    | Details of organization with id {OrgId}  |
 | /organizations/{OrgId}/accounts  | List of all accounts used by organization {OrgId} |
