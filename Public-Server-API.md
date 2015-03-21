@@ -95,6 +95,12 @@ Here is the first part of the response to /api/v1/organizations/1/datasets/5. No
 
 There are two options that may be used on datasets. 
 
+### type Option
+
+Often only expense data or only revenue data will be wanted and, by default, the dataset request returns all data. To restrict to a particular type, simply add a type, e.g., /api/v1/organizations/1/datasets/5?type=expense.
+
+The allowed values are _expense_, _revenue_, _asset_, _liability_, _equity_, and _contra-account_.
+
 ### noMapping Option
 
 In the example above, the actual names of category types, categories and accounts are interpolated into the dataset, rather than included as IDs. This is intended to reduce the amount of work that has to be done on the
