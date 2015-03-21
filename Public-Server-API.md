@@ -3,6 +3,8 @@ The public server API will be used both to deliver data to the front-end budget 
 
 Version 1 of the API is quite simple. There is no authentication and it only supports retrieving data (GET requests). There is also no paging, although that will probably need to be added soon.
 
+To better understand the data structures here, it may be helpful to review the page on [Core Data Objects](https://github.com/DemocracyApps/GBE/wiki/Core-Data-Objects). 
+
 # Routes & Response Structure
 
 The following routes are supported:
