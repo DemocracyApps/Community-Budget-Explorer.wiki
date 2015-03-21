@@ -1,4 +1,11 @@
-TBD
+# Overview
+Converting the raw data provided by a government organization into a form that can be used in the GBE platform is the biggest challenge in making it easy to set up a budget site.
+
+Our basic approach here is to design a set of "canonical" CSV formats that we can import into the platform and then to build tools to convert raw files into those canonical formats. 
+
+# The Tool
+
+# The Canonical Formats
 
 ###Canonical CSV Format For Datasets
 For now we will keep the canonical format very simple. It will consist of a header row (which is ignored) followed by an arbitrary number of data rows. Each data row consists of:
