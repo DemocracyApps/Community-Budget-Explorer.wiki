@@ -32,6 +32,17 @@ MergeTransform combines the merge command with a set of transformations to be ap
 ### PluckColumns
 PluckColumns specifies which columns of each incoming CSV line are to be retained and in what order they are to be output.
 
+## Examples
+There are several example instruction files in Asheville sample_data directory. The [_processAll.sh_](https://github.com/DemocracyApps/GBE/blob/master/sample_data/AVL2014/processAll.sh) Bash script shows all the commands used to transform the various raw data files in the data directory to their canonical formats in the canonical directory. These instruction files also contain some comments that further document how the processing commands work.
+
+The [avl_actual.json](https://github.com/DemocracyApps/GBE/blob/master/sample_data/AVL2014/avl_actual.json) instruction file is probably the easiest to understand. It selects lines containing budget entries, performs a transformation on them to break up the account-string into a set of account and category columns, and then plucks and reorders the columns into the needed form.
+
+The [extract_accounts.json](https://github.com/DemocracyApps/GBE/blob/master/sample_data/AVL2014/extract_accounts.json) is similar, except that it performs a series of transformations to label accounts by type (expense, revenue, etc.).
+
+The [avl_budget.json](https://github.com/DemocracyApps/GBE/blob/master/sample_data/AVL2014/avl_budget.json) file makes use of MergeTransform since the information we need is actually spread across multiple lines.
+
+Finally, a number of files are processed using the [null.json](https://github.com/DemocracyApps/GBE/blob/master/sample_data/AVL2014/null.json) instruction file which has no instructions. This just runs the original file through the processor without doing anything to the lines except replacing the end-of-line character (helps in viewing files that were created on other operating systems if you're on a Mac).
+
 
 # The Canonical Formats
 
