@@ -81,17 +81,63 @@ Here is the first part of the response to /api/v1/organizations/1/datasets/5. No
                  ]
                 "items": [
                     {
-                       "account": "Compensation - Temp\/Seasonal"
+                       "account": "Compensation - Temp\/Seasonal",
                        "categories": [
-                          "General Fund"
-                          "Administration Services Dept"
-                          "Governing Body Division"
-                          "General Government"
+                          "General Fund",
+                          "Administration Services Dept",
+                          "Governing Body Division",
+                          "General Government",
                           "No Cost Center"
-                       ]
+                       ],
                        "amount": "-4725.00"
                    },
                     ...
+
+There are two options that may be used on datasets. 
+
+### noMapping Option
+
+In the example above, the actual names of category types, categories and accounts are interpolated into the dataset, rather than included as IDs. This is intended to reduce the amount of work that has to be done on the
+client side to begin working with the information, although it does make for a somewhat bulky download.
+
+The alternative is to use the _noMapping_ option. A request of /api/v1/organizations/1/datasets/5?noMapping=true would give the following alternative (same actual items as above):
+
+
+     {
+          "message": "Some message",
+          "status_code": 200,
+          "data": [
+             {
+                "id": 5,
+                "name": "2010 Actuals",
+                "type": "actual",
+                "granularity": "Year",
+                "year": 2010,
+                "month": null,
+                "day": null,
+                "description": null,
+                "categoryIdentifiers": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                 ]
+                "items": [
+                    {
+                       "account": 1045,
+                       "categories": [
+                          35,
+                          85,
+                          226,
+                          296,
+                          437
+                       ],
+                       "amount": "-4725.00"
+                   },
+                    ...
+
+In order to determine the actual names of the accounts and categories, you would also need to query those using the appropriate routes.
 
 
 # Getting Started
