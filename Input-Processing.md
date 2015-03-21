@@ -12,6 +12,7 @@ All of the instructions are line-oriented, filtering or transforming the incomin
 
 Each instruction consists of the name of a command to apply, a specification to be used by the command, and a run-flag that allows the command's operation to be turned off or on (handy primarily for debugging). Most of the commands make use of regular expressions to match lines or parts of lines in order to select or transform them.
 
+## Commands
 The following commands have been implemented:
 
 ### Select
@@ -46,8 +47,7 @@ Finally, a number of files are processed using the [null.json](https://github.co
 
 # The Canonical Formats
 
-###Canonical CSV Format For Datasets
-For now we will keep the canonical format very simple. It will consist of a header row (which is ignored) followed by an arbitrary number of data rows. Each data row consists of:
+For now we will keep the canonical formats very simple. Most are obvious from viewing the files in the Asheville canonical directory. The budget and actual spending data files require a bit of comment. They consist of a header row (which is ignored) followed by an arbitrary number of data rows. Each data row consists of:
 
 * Account Code
 * Amount
