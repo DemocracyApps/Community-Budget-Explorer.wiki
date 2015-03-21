@@ -6,11 +6,28 @@ Our basic approach here is to design a set of "canonical" CSV formats that we ca
 # The Tool
 We have implemented our data conversion utilities by adding a _gb:process_ command to Laravel's artisan command-line tool. The _gb:process_ command takes an input file, an output file and a JSON instruction file. Examples of both the data files and the instruction files can be found in the [sample_data directory](https://github.com/DemocracyApps/GBE/tree/master/sample_data/AVL2014) in the repository.
 
-The instruction file consists of a header-specification (the exact header line to be written out to the final output file) and an array of "commands" that are applied to the input file. The commands form a pipeline, i.e., the output of one command becomes the input of the next. 
+The instruction file consists of a header-specification (the exact header line to be written out to the final output file) and an array of "instructions" that are applied to the input file. The instructions form a pipeline, i.e., the output of one instruction becomes the input of the next. 
 
-All of the commands are line-oriented, filtering or transforming the incoming lines to a set of output lines (although certain commands are able to operate on multiple lines at once).
+All of the instructions are line-oriented, filtering or transforming the incoming lines to a set of output lines (although certain instructions are able to operate on multiple lines at once).
 
-s the input file to the output file. The commands 
+Each instruction consists of the name of a command to apply, a specification to be used by the command, and a run-flag that allows the command's operation to be turned off or on (handy primarily for debugging). Most of the commands make use of regular expressions to match lines or parts of lines in order to select or transform them.
+
+The following commands have been implemented:
+
+### Select
+
+### Discard
+
+### Transform
+
+### Merge
+
+### MergeTransform
+
+### PluckColumns
+
+
+
 # The Canonical Formats
 
 ###Canonical CSV Format For Datasets
