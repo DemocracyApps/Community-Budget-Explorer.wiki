@@ -29,6 +29,7 @@ A block is simply an element of page structure that always occupies the full wid
 
 Actual content is delivered into the cells within the grid. The content is of two types: widgets and cards.
 
+#Older Content
 
 The data visualizations are conceptually straightforward. We want to place a component on the page that presents a (possibly interactive) pie chart, line graph, treemap or bar chart. Most should be interactive and it would be great to include capabilities like search (for filtering results presented), URL-encoded configuration parameters (to allow a slide or card highlighting some aspect to link to a targeted visualization). At minimum it will need to have an API call configured to deliver the right data. We're thinking of doing something along the lines of D3+React.js for these.
 
