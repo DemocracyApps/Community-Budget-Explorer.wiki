@@ -16,6 +16,8 @@ The elements that we would like to include are:
 * Comparison with other communities (could be as simple as a set of links this year)
 
 # Basic Framework
+
+## Elements
 I propose the following as a basic framework: users can create sites, sites have a set of pages, pages have blocks, blocks have grids and grids have cells. Content elements (data visualizations, cards, slides, etc.) are placed within cells of the grid.
 
 ### Site
@@ -28,6 +30,11 @@ A page is a unit of content that corresponds to a single URL route, although of 
 A block is simply an element of page structure that always occupies the full width of the page content container (i.e., stacks vertically). Internally, a block has a defined grid which can be either _none_ or a number of cells width (device-resolution dependent based on the standard Bootstrap size transitions). If the grid is something other than _none_, then the content consists of cells which are laid out in rows left-to-right, with new rows created as each row is filled (_none_ corresponds to a 1X1 grid with only a single cell allowed).
 
 Actual content is delivered into the cells within the grid. The content is of two types: widgets and cards.
+
+Go write about cards.
+
+## Something
+This makes the task of building a site a relatively straightforward one of creating the basic structure and then assigning elements to the cells within that structure. We'll have 1 or 2 standard structures and assignment sets, given a set of data. For these cases, users do nothing but create the data. They don't have to get into an admin interface until they do something fancier (say next year).
 
 #Older Content
 
