@@ -16,8 +16,18 @@ The elements that we would like to include are:
 * Comparison with other communities (could be as simple as a set of links this year)
 
 # Basic Framework
-I propose the following as a basic framework: users can create sites, sites have a set of pages, pages have blocks and blocks have grids. Content elements (data visualizations, cards, slides, etc.) are placed within cells of the grid.
+I propose the following as a basic framework: users can create sites, sites have a set of pages, pages have blocks, blocks have grids and grids have cells. Content elements (data visualizations, cards, slides, etc.) are placed within cells of the grid.
 
+### Site
+Defines header, footer, menus (which give access to most of the pages, except for drilldowns which are 1X1 grid pages that can be defined as links from an element), and ties to an organization and its datasets.
+
+### Page
+A page is a unit of content that corresponds to a single URL route, although of course it is limited to the content section of the page template for the site. A page can have an arbitrary number of blocks assigned to it with a defined order.
+
+### Blocks, Grids and Cells
+A block is simply an element of page structure that always occupies the full width of the page content container (i.e., stacks vertically). Internally, a block has a defined grid which can be either _none_ or a number of cells width (device-resolution dependent based on the standard Bootstrap size transitions). If the grid is something other than _none_, then the content consists of cells which are laid out in rows left-to-right, with new rows created as each row is filled (_none_ corresponds to a 1X1 grid with only a single cell allowed).
+
+Actual content is delivered into the cells within the grid. The content is of two types: widgets and cards.
 
 
 The data visualizations are conceptually straightforward. We want to place a component on the page that presents a (possibly interactive) pie chart, line graph, treemap or bar chart. Most should be interactive and it would be great to include capabilities like search (for filtering results presented), URL-encoded configuration parameters (to allow a slide or card highlighting some aspect to link to a targeted visualization). At minimum it will need to have an API call configured to deliver the right data. We're thinking of doing something along the lines of D3+React.js for these.
