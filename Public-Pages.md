@@ -1,14 +1,24 @@
 # Overview
-The front end needs to be able to offer a few basic types of information and capability:
+The challenge of the front end is that we are building infrastructure to enable many individual sites that need at least some ability to customize and differentiate while still offering the ability to get a great budget presentation site with minimal effort. While we don't need to solve the whole problem right away, we do want to make sure that we're setting out on a path that will actually get us there.
+
+I think the goal here is:
+* Good, simple result out of the box with nothing more than data
+* Easy way to add some basic story
+* Possibility of more extensive customization with effort
+
+The elements that we would like to include are:
 
 * Data visualizations (treemaps, pie charts, bar charts, tables)
 * Story presentation (such as the slides used in the What's New section of the avlbudget.org site)
 * Resource highlights and links (such as the resources table on the Asheville site).
 * FAQ
 * Questions & feedback
-* Comparison with other communities
+* Comparison with other communities (could be as simple as a set of links this year)
 
-We are thinking of all of these as components that can be placed on pages - initially we'll have a limited set of possibilities (perhaps one), but later we want it to be easy to offer different layouts of the various pieces to different types/levels of user.
+# Basic Framework
+I propose the following as a basic framework: users can create sites, sites have a set of pages, pages have blocks and blocks have grids. Content elements (data visualizations, cards, slides, etc.) are placed within cells of the grid.
+
+
 
 The data visualizations are conceptually straightforward. We want to place a component on the page that presents a (possibly interactive) pie chart, line graph, treemap or bar chart. Most should be interactive and it would be great to include capabilities like search (for filtering results presented), URL-encoded configuration parameters (to allow a slide or card highlighting some aspect to link to a targeted visualization). At minimum it will need to have an API call configured to deliver the right data. We're thinking of doing something along the lines of D3+React.js for these.
 
