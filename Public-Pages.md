@@ -20,8 +20,8 @@ The basic approach is to have a flexible, but simple way of dividing the site up
 # Site Content
 The content chunks will be of two types: _widgets_ (associated with budget data) and _cards_ (associated with other types of content). 
 
-## Widgets
-Widgets will usually be some sort of visualization or table - their purpose is data presentation. They will work off the API as defined (here)[Public-Server-API]. In principle, however, a widget might work off of other kinds of data (card data as below, or even data that is not part of the site). The main point is that it be simple to include within a container on the site.
+## Data Widgets
+Data widgets will usually be some sort of visualization or table - their purpose is data presentation. They will work off the API as defined (here)[Public-Server-API]. In principle, however, a widget might work off of other kinds of data (card data as below, or even data that is not part of the site). The main point is that it does something fancier than lay out standard card data and should be simple to include within a container on the site.
 
 ## Cards 
 Cards represent the "story" parts of the site. A card is a unit of information consisting at least of:
@@ -68,6 +68,9 @@ This is straightforward, though we may want to allow users to define short names
 
 #### Custom
 Here we would give users a way to write their own HTML. TBD.
+
+### Styling
+Obviously we'll want some standard 
 
 ## Available Site Structures
 The task of creating a budget site is now the relatively straightforward one of creating the basic structure and then assigning content elements to the cells within that structure. We'll have 1 or 2 standard structures and assignment sets, given a set of data. For these cases, users do nothing but create the data. They don't have to get into an admin interface until they do something fancier (say next year).
