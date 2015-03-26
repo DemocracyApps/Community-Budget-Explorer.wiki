@@ -18,9 +18,9 @@ The elements that we would like to include are:
 ## Approach
 The basic approach is to have almost all the content of a site be of two discrete types: _widgets_ (associated with budget data) and _cards_ (associated with other types of content). 
 
-Widgets will usually be some sort of visualization or table - their purpose is data presentation. They will work off the API as defined (here)[
+Widgets will usually be some sort of visualization or table - their purpose is data presentation. They will work off the API as defined (here)[Public-Server-API].
 
-Cards represent a unit of information consisting at least of a title, body (between 1 and a few paragraphs of text, possibly with a defined break point for a 'see more' link), image, and link. The presentation of a card can take many different forms: an actual card, a slide in a slide show, a block in a table, even a full page. The point is that the data 
+Cards represent the "story" parts of the site. A card is a unit of information consisting at least of a title, body (between 1 and a few paragraphs of text, possibly with a defined break point for a 'see more' link), image, and link. The presentation of a card can take many different forms: an actual card, a slide in a slide show, a block in a table, even a full page. The API will be extended to allow card data to be queried, but mostly cards will not done via the API.
 
  presents some or all of the data in a
  a framework  makes the task of building a site a relatively straightforward one of creating the basic structure and then assigning elements to the cells within that structure. We'll have 1 or 2 standard structures and assignment sets, given a set of data. For these cases, users do nothing but create the data. They don't have to get into an admin interface until they do something fancier (say next year).
