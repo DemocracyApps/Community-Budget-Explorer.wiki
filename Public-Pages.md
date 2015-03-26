@@ -1,5 +1,5 @@
 # Overview
-The challenge of the front end is that we are building infrastructure to enable many individual sites that need at least some ability to customize and differentiate while still offering the ability to get a great budget presentation site with minimal effort. While we don't need to solve the whole problem right away, we do want to make sure that we're setting out on a path that will actually get us there.
+The challenge of the front end is that we are building infrastructure to enable many individual sites that need at least some ability to customize and differentiate while still offering the ability to get a great budget presentation site with minimal effort (this is true whether they are being hosted on SaaS platform or using a standalone copy of the platform on their own server). While we don't need to solve the whole problem right away, we do want to make sure that we're setting out on a path that will actually get us there.
 
 I think the goal here is:
 * Good, simple result out of the box with nothing more than data
