@@ -59,7 +59,7 @@ The task of creating a budget site is now the relatively straightforward one of 
 
 
 
-#Older Content
+#Older Content - Will later be integrated above or discarded.
 
 The data visualizations are conceptually straightforward. We want to place a component on the page that presents a (possibly interactive) pie chart, line graph, treemap or bar chart. Most should be interactive and it would be great to include capabilities like search (for filtering results presented), URL-encoded configuration parameters (to allow a slide or card highlighting some aspect to link to a targeted visualization). At minimum it will need to have an API call configured to deliver the right data. We're thinking of doing something along the lines of D3+React.js for these.
 
