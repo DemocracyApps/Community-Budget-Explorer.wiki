@@ -15,7 +15,11 @@ The elements that we would like to include are:
 * Questions & feedback
 * Comparison with other communities (could be as simple as a set of links this year)
 
-# Basic Framework
+## Approach
+The basic approach is to have almost all the content of a site be of two discrete types: _widgets_ (associated with budget data) and _cards_ (associated with other types of content). 
+
+A _widget_ will generall
+ a framework  makes the task of building a site a relatively straightforward one of creating the basic structure and then assigning elements to the cells within that structure. We'll have 1 or 2 standard structures and assignment sets, given a set of data. For these cases, users do nothing but create the data. They don't have to get into an admin interface until they do something fancier (say next year).
 
 ## Elements
 I propose the following as a basic framework: users can create sites, sites have a set of pages, pages have blocks, blocks have grids and grids have cells. Content elements (data visualizations, cards, slides, etc.) are placed within cells of the grid.
