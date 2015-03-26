@@ -16,16 +16,17 @@ The elements that we would like to include are:
 * Comparison with other communities (could be as simple as a set of links this year)
 
 ## Approach
-The basic approach is to have almost all the content of a site be of two discrete types: _widgets_ (associated with budget data) and _cards_ (associated with other types of content). 
+The basic approach is to have a flexible, but simple way of dividing the site up into pages, sections, and elements (see Site Structure below) and a simple way to assign discrete chunks of content to these. 
 
-Widgets will usually be some sort of visualization or table - their purpose is data presentation. They will work off the API as defined (here)[Public-Server-API].
+# Site Content
+The content chunks will be of two types: _widgets_ (associated with budget data) and _cards_ (associated with other types of content). 
 
-Cards represent the "story" parts of the site. A card is a unit of information consisting at least of a title, body (between 1 and a few paragraphs of text, possibly with a defined break point for a 'see more' link), image, and link. The presentation of a card can take many different forms: an actual card, a slide in a slide show, a block in a table, even a full page. The API will be extended to allow card data to be queried, but mostly cards will not done via the API.
+Widgets will usually be some sort of visualization or table - their purpose is data presentation. They will work off the API as defined (here)[Public-Server-API]. In principle, however, a widget might work off of other kinds of data (card data as below, or even data that is not part of the site). The main point is that it be simple to include within a container on the site.
 
- presents some or all of the data in a
- a framework  makes the task of building a site a relatively straightforward one of creating the basic structure and then assigning elements to the cells within that structure. We'll have 1 or 2 standard structures and assignment sets, given a set of data. For these cases, users do nothing but create the data. They don't have to get into an admin interface until they do something fancier (say next year).
+Cards represent the "story" parts of the site. A card is a unit of information consisting at least of a title, body (between 1 and a few paragraphs of text, possibly with a defined break point for a 'see more' link), image, and link. The presentation of a card can take many different forms: an actual card, a slide in a slide show, a block in a table, even a full page. The API will be extended to allow card data to be queried, but mostly cards will not done via the API. Cards would be used for things like the resource page elements and an FAQ (in principle an FAQ could be a single card or a sequence of cards).
 
-## Elements
+# Site Structure
+
 I propose the following as a basic framework: users can create sites, sites have a set of pages, pages have blocks, blocks have grids and grids have cells. Content elements (data visualizations, cards, slides, etc.) are placed within cells of the grid.
 
 ### Site
@@ -41,6 +42,10 @@ Actual content is delivered into the cells within the grid. The content is of tw
 
 Go write about cards.
 
+ presents some or all of the data in a
+ a framework  makes the task of building a site a relatively straightforward one of creating the basic structure and then assigning elements to the cells within that structure. We'll have 1 or 2 standard structures and assignment sets, given a set of data. For these cases, users do nothing but create the data. They don't have to get into an admin interface until they do something fancier (say next year).
+
+## Elements
 ## Something
 This makes the task of building a site a relatively straightforward one of creating the basic structure and then assigning elements to the cells within that structure. We'll have 1 or 2 standard structures and assignment sets, given a set of data. For these cases, users do nothing but create the data. They don't have to get into an admin interface until they do something fancier (say next year).
 
