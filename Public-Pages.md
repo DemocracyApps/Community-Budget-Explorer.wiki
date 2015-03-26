@@ -34,12 +34,14 @@ Cards represent the "story" parts of the site. A card is a unit of information c
 * Link
 * Tags
 
+There may be a few others that we should add, but I'd recommend that we plan to store most of them in a name-value store associated with the card (I have a standard class that includes this as "properties", along with the necessary encode/decode functionality required to retrieve and store in the DB).
+
 The presentation of a card can take many different forms: an actual card, a slide in a slide show, a block in a table, even a full page. We should develop classes and CSS to support a reasonable set of these, but also give people a way to add their own. The API will be extended to allow card data to be queried, but mostly cards would be explicitly assigned to pages and cells via the admin interface. 
 
 Cards would be used for things like the resource page elements and an FAQ (in principle an FAQ could be a single card or a sequence of cards).
 
 # Site Structure
-I propose the following as a basic framework: users can create sites, sites have a set of pages, pages have blocks, blocks have grids and grids have cells. Content elements (data visualizations, cards, slides, etc.) are placed within cells. The following sub-sections detail each of these.
+I propose the following as a basic framework: users can create sites, sites have a set of pages, pages have blocks and blocks take an array of data to be presented. 
 
 ### Site
 A site consists of some number of pages (described below) plus information to fill in a header, a footer, and menus (which give access to most of the pages). Note that, in addition to pages accessible via menus, we may want to allow the user to define other (probably single-cell) pages as "drilldowns" from cards or visualizations. 
@@ -47,12 +49,25 @@ A site consists of some number of pages (described below) plus information to fi
 ### Page
 A page is a unit of content that corresponds to a single URL route, although of course it is limited to the content section of the page template for the site. A page has some number of blocks assigned to it (minimum 1) with a defined order.
 
-### Blocks, Grids and Cells
+### Blocks
 A block is simply an element of page structure that always occupies the full width of the page content container (in other words, blocks always stack vertically). 
 
-Internally, a block has a grid defined by a number of cells width (which can be device-resolution dependent based on the standard Bootstrap size transitions). Content may be explicitly or automatically (in the case of an array of data) assigned to cells. If content is automatically assigned, cells will be laid out in rows left-to-right, with new rows created as each row is filled.
+A block is assigned an array of objects (cards or widgets) that are to be displayed within it, each enclosed by a div element. The block can also be assigned a class that determines how it arranges the objects (by default it will stack them vertically using whatever default display they each have). At the least, we'll want to have the following:
 
-Content (cards or widgets) are assigned to cells.
+#### None
+The content is simply included in the block.
+
+#### Grid
+The grid has a parameter specifying how many cells wide it is (we should allow this to be device-resolution dependent based on the standard Bootstrap size transitions). Content div elements are automatically assigned to cells. Cells are laid out in rows left-to-right, with new rows created as each row is filled.
+
+#### Slide Show
+This is basically the flexslider carousel that we used last year on the What's New page.
+
+#### Tabs
+This is straightforward, though we may want to allow users to define short names for use as tab headers.
+
+#### Custom
+Here we would give users a way to write their own HTML. TBD.
 
 ## Available Site Structures
 The task of creating a budget site is now the relatively straightforward one of creating the basic structure and then assigning content elements to the cells within that structure. We'll have 1 or 2 standard structures and assignment sets, given a set of data. For these cases, users do nothing but create the data. They don't have to get into an admin interface until they do something fancier (say next year).
