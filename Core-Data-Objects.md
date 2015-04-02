@@ -49,24 +49,6 @@ A data item may only have one account code.
 
 A data item can have values for multiple categories. As an example, a line item might have an account of office supplies along with categories for fund, department, division, project, etc.
 
-## Chart Transformations
-When a set of data is uploaded, it is tightly coupled to a specific chart of accounts. However, two circumstances may demand that we be able to map that data to a different set of accounts and categories. One is simply the fact that the chart of accounts can change over time and it may be desireable to remap certain accounts or category values to current ones. The second is that accounting categories are rarely an intuitive way to present financial data to non-accounting professionals, especially the public. Most organizations will want to map the underlying data to, for example, a service area perspective, or one oriented around initiatives. It may even be used by third parties such as media organizations.
-
-The chart transformation services that purpose. It uses 2 data objects:
-
-### Chart Transformation
-This is just the container object for the set of transformations with the following simple fields:
-* Name
-* Properties
-
-### Account Transformation
-These are the instructions that actually define the mapping, with the following fields
-* Chart Transformation ID
-* From ID - the ID of the account that we are mapping from. If blank, this instruction gives the default account to map to (subject to the type constraint below).
-* To ID - the ID of the account that we are mapping to.
-* Percent - an integer representing the percentage split into the To account from the From account. The sum of all percentages for this From ID must be no greater than 100 (if less, the remainder maps to the default To account)
-* Type - if the From ID is blank, this instruction is applied only to From accounts with this type.
-
 # Data Sets
 In order to present budget data for the public to view and interact with, we must be able to import a set of data provided by a government. This may range from a large collection of individual transactions to a very high-level summary by category of government spending or revenues. We will use 2 structures to describe everything in this range.
 
