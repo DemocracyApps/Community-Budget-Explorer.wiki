@@ -1,4 +1,18 @@
-## Chart Transformations
+In general, the accounts and categories that are used operationally are not ideal for presenting budget information. For example, the City of Asheville presents its budget via _service areas_ rather than funds. 
+
+I think the general approach needs to be to look at the transformation as a sequence of commands that:
+1. Match some portion of the hierarchy and 
+2. Move it under some node of the destination hierarchy and optionally
+3. Rename it
+
+Note that renaming can happen at any level
+
+So maybe the interface is broken into two parts: a restructuring of the hierarchy and a renaming.
+
+Maybe present a jsTree, select sections and move them. Then allow renaming.
+
+One tricky bit here is that the transformation needs to be applied to actual hierarchy. But we don't know the actual hierarchy in the AVL case from the chart of accounts. We can only infer it from the datasets.
+
 When a set of data is uploaded, it is tightly coupled to a specific chart of accounts. However, two circumstances may demand that we be able to map that data to a different set of accounts and categories. One is simply the fact that the chart of accounts can change over time and it may be desireable to remap certain accounts or category values to current ones. The second is that accounting categories are rarely an intuitive way to present financial data to non-accounting professionals, especially the public. Most organizations will want to map the underlying data to, for example, a service area perspective, or one oriented around initiatives. It may even be used by third parties such as media organizations.
 
 The chart transformation services that purpose. It uses 2 data objects:
