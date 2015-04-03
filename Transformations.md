@@ -1,5 +1,19 @@
 In general, the accounts and categories that are used operationally are not ideal for presenting budget information. For example, the City of Asheville presents its budget via _service areas_ rather than funds. 
 
+This requires the ability for the user to create a mapping between the existing classification and a new one. Most such mapping are likely to be fairly simple - a rearrangement of high-level categories, some renaming. However, media and citizens could potentially come up with more complicated ones.
+
+One of the challenges here is that, at least judging from the Asheville data, we are not necessarily given an explicit hierarchy. Asheville gives us a set of files defining various categories, but not the associations between them. Those must be inferred from the actual data. There may be other cases, however, where we do get that information explicitly.
+
+Here's how I think the process of building a transformation should happen. It starts when a user (site owner) indicates that they want to build a transformation:
+
+1. User indicates whether they are building from the original data or a previous transformation
+2. If original data, we determine whether an association map is available for that government (later there may be multiple dataset types, but leave that for now). If not:
+3. Give the user the button to build the association map - perhaps later we'll allow them to exclude datasets or do something else, but at this point I just want to indicate
+4. If there is an association map, tell them we found one and use it.
+5. Use jsTree as the selection side of things. Give them a hierarchy - their job is to move 100% of the items to the right. Not sure what to use on the right. Something selectable that indicates the target position. Give them the following commands: Move into (takes indicated node and moves it over, preserving hierarchy below it), Merge into (move all children into the selected node, dropping the indicated node itself), Move into and rename (same)
+6. Let them do any renaming they want on the right side.
+
+
 I think the general approach needs to be to look at the transformation as a sequence of commands that:
 1. Match some portion of the hierarchy and 
 2. Move it under some node of the destination hierarchy and optionally
