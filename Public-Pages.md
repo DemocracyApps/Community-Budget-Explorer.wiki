@@ -47,12 +47,12 @@ I propose the following as a basic framework: users can create sites, sites have
 A site consists of some number of pages (described below) plus information to fill in a header, a footer, and menus (which give access to most of the pages). Note that, in addition to pages accessible via menus, we may want to allow the user to define other (probably single-cell) pages as "drilldowns" from cards or visualizations. 
 
 ### Page
-A page is a unit of content that corresponds to a single URL route, although of course it is limited to the content section of the page template for the site. A page has some number of blocks assigned to it (minimum 1) with a defined order.
+A page is a unit of content that corresponds to a single URL route. A page has some number of rows assigned to it (minimum 1) with a defined order.
 
-### Blocks
-A block is simply an element of page structure that always occupies the full width of the page content container (in other words, blocks always stack vertically). 
+### Row
+A row is simply an element of page structure that always occupies the full width of the page content container (in other words, rows always stack vertically). We'll be using Bootstrap and so a row will actually correspond to a div with the .row class.
 
-A block is assigned an array of objects (cards or widgets) that are to be displayed within it, each enclosed by a div element. The block can also be assigned a class that determines how it arranges the objects (by default it will stack them vertically using whatever default display they each have). At the least, we'll want to have the following:
+A row is assigned an array of objects (cards or widgets) that are to be displayed within it, each enclosed by a div element. The block can also be assigned a class that determines how it arranges the objects (by default it will stack them vertically using whatever default display they each have). At the least, we'll want to have the following:
 
 #### None
 The content is simply included in the block.
