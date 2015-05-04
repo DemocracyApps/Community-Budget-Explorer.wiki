@@ -46,10 +46,13 @@ A _dataset_ contains spending and/or revenue data for a specific time period (ty
 
 A _card_ (and sets of cards) are used for static content like text, images, etc. At this point, a card consists only of a title, body, image, and link. Cards are created as part of a site and are organized in _card sets_. They may be used in a variety of ways. In the 2014-15 avlbudget.org site, for example, cards could be used to implement the front-page navigation panels, the What's New slideshow, the table of resources, etc. As with datasets, cards can be associated on the site with specific presentation components and the front-end infrastructure will take care of making them available for use by the component code.
 
+The links below dive deeper into the creation and structure of datasets. Cards are further documented in the section on [creating and administering sites](Sites-Administration).
+
 * [Core Data Objects] (Core-Data-Objects)
 * [Data Transformations] (Transformations)
 * [Input Data Processing](Input-Processing)
-    * [Public Data API](Public-Server-API)
+* [Public Data API](Public-Server-API)
+
 
 
 
