@@ -24,7 +24,7 @@ To create a new page, click the _New Page_ button and fill out the following inf
 
 * Title - this will be displayed on the public site as the page title.
 * Short Name - this will be used for the page within navigation menus.
-* Layout - select a layout to be used for the page. See more detail below.
+* Layout - select a layout to be used for the page. See below and section on creating layouts.
 * Description - a page description that will only display on administrative pages.
 
 By default, the page will be included in navigation menus, but this may be disabled on the pages tab.
