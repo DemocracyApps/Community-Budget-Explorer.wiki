@@ -1,16 +1,10 @@
 ## Welcome to the GBE wiki!
-This project is in active development. If you are interested in helping or just following what's going on, head over to [Open Budgets Project Discussion List](https://groups.google.com/forum/?hl=en#!forum/open-budgets-project).
+This project is in active development. If you are interested in helping or just following what's going on, head over to [Open Budgets Project Discussion List](https://groups.google.com/forum/?hl=en#!forum/open-budgets-project) or join the budget discussion on the Code for Asheville budget Slack channel (join [here](http://www.codeforasheville.org/slack/).
 
 ### Wiki Organization
 * [Purpose](https://github.com/DemocracyApps/GBE/wiki#purpose)
 * [Work To Be Done](https://github.com/DemocracyApps/GBE/wiki#work-to-be-done)
-* Other Sections
-  * [Core Data Objects] (Core-Data-Objects)
-  * [Transformations] (Transformations)
-  * [Public Server API](Public-Server-API)
-  * [Input Processing](Input-Processing)
-  * [Public Pages](Public-Pages)
-  * [Administration](Administration)
+* [Documentation](Documentation)
 
 ## Purpose
 
