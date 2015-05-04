@@ -1,14 +1,18 @@
 ## Using the GBE
 
-* Creating a Site
-   * [Input Processing](Input-Processing)
-* Using Site Data for Another Application
-   * [Public Server API](Public-Server-API)
-* Understanding the Architecture
-   * [Data]
-   * [Core Data Objects] (Core-Data-Objects)
-   * [Transformations] (Transformations)
-   * [Front-End Infrastructure]
+* Sites
+    * [Overview](Sites-Overview)
+    * [Creating and Administering Sites](Sites-Administration)
+    * [Creating New Layouts](Layouts)
+    * [Creating a New Site Component](Components-Development)
+* Data
+    * [Overview](Data-Overview)
+    * [Core Data Objects] (Core-Data-Objects)
+    * [Data Transformations] (Transformations)
+    * [Input Data Processing](Input-Processing)
+    * [Public Data API](Public-Server-API)
+
+
 
 
   * [Public Pages](Public-Pages)
