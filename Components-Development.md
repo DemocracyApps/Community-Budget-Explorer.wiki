@@ -93,3 +93,15 @@ The _propTypes_ property is standard for every GBE display component. It contain
 The data property is a hash (by the tag specified in the component definition JSON file) containing information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.data['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order set on the server. 
 
 Cards are accessed from the CardStore, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so cardStore.getCard() should not actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available. 
+
+### SlideShow
+
+The SlideShow component is very similar to SimpleCard. It receives a card set, rather than a single card, but this doesn't actually change the interface to the data. 
+
+The SlideShow component is, however, a useful example of a React component built on top of functionality provided by an outside library (here a jQuery plugin called _FlexSlider_). 
+
+### MultiYearTable
+
+The MultiYearTable component illustrates two important aspects of the front-end framework: the DataModel interface and our method for handling interactivity that requires state. The code can be viewed [here](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/components/MultiYearTable.js).
+
+
