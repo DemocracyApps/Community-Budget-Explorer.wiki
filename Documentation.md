@@ -1,15 +1,15 @@
-## Using the GBE
 
-* Sites
-    * [Overview](Sites-Overview)
+## Sites
+This is it.
+
     * [Creating and Administering Sites](Sites-Administration)
     * [Creating New Layouts](Layouts)
     * [Creating a New Site Component](Components-Development)
-* Organizations
+## Organizations
     * [Overview](Organizations-Overview)
     * [Creating & Administering a Government Site](Government-Organizations)
     * [Creating & Administering a Media Organization Site](Media-Organizations)
-* Data
+## Data
     * [Overview](Data-Overview)
     * [Core Data Objects] (Core-Data-Objects)
     * [Data Transformations] (Transformations)
