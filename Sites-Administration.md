@@ -11,4 +11,29 @@ If you are creating a site from a media organization page, you must also select 
 
 Click the _Save_ button.
 
+## Site Administration
+The administration area for a site contains three tabs.
 
+### Site Settings
+This tab allows you to change the site name. Probably we will add some other information here, such as a logo, favicon, boilerplate description, contact information, etc. This will be driven by actual requirements as we discover them.
+
+### Pages
+This tab allows you to create, organize and publish pages for the site. 
+
+To create a new page, click the _New Page_ button and fill out the following information:
+
+* Title - this will be displayed on the public site as the page title.
+* Short Name - this will be used for the page within navigation menus.
+* Layout - select a layout to be used for the page. See more detail below.
+* Description - a page description that will only display on administrative pages.
+
+By default, the page will be included in navigation menus, but this may be disabled on the pages tab.
+
+### Cards
+This is a straightforward interface for creating sets of cards and adding cards to them (a card must belong to a card set). The interface is not quite complete - for now, it only accepts a title and body, but we'll soon add in the image and link fields.
+
+A drag-and-drop interface is provided to order cards within a card set. When a card set is delivered to a front-end component, this is the order in which the cards will appear.
+
+Cards provide all of the non-budget-data content of the site. Any given front-end display component may be assigned an arbitrary number of card sets or individual cards. See sections on assigning data to components and on creating new components for more information.
+
+##
