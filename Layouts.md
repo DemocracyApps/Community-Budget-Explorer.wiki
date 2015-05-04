@@ -6,7 +6,7 @@ The format of the layout file is simple. Here is the specification of the Three-
 ```json
 {
   "name":"Three-Part",
-  "description":"A simple layout for illustration purposes."
+  "description":"A simple layout for illustration purposes.",
   "rows": [
     {
       "columns": [
