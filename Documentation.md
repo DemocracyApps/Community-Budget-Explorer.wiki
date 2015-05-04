@@ -3,7 +3,7 @@ The current documentation is targeted at developers who will set up their own GB
 Note that all references to development directories are with respect to the top-level cloned directory. For example, if you clone this repository to /home/GBE, then _.env_ refers to /home/GBE/.env and _gbe/resources/js/app.js_ refers to /home/GBE/gbe/resources/js/app.js.
 
 ## Initial installation
-If you follow the installation instructions in the main README, you will have a server set up with an administrative superuser (username admin@democracyapps.us, password _training01_), the Asheville government organization and sample data, and a sample media organization (Asheville Citizen-Times).
+If you follow the installation instructions in the main README, you will have a server set up with an administrative superuser (username admin@democracyapps.us, password _democracy01_), the Asheville government organization and sample data, and a sample media organization (Asheville Citizen-Times).
 
 If you want to enable new users to be invited, you will need to set up outgoing email in the gbe/config/mail.php and .env files. If you want to allow login via Facebook, you must register a Facebook app and record the information in the .env file.
 
@@ -26,10 +26,18 @@ A site is tied to budget data for one government entity, but there can be many d
     * [Mapping a Site to a Separate URL](Site-Mapping)
     * [Creating New Layouts](Layouts)
     * [Creating a New Site Presentation Component](Components-Development)
+
 ## Organizations
-    * [Overview](Organizations-Overview)
+There are two types of organizations in the GBE: governments and media organizations. 
+
+Both allow users to be associated with them and assigned permission levels. Currently both are set up with 10 permission levels, but only 0 (no privileges) and 9 (admin user) are actually used. 
+
+Both types of organization have the ability to create sites. A media organization can associate a site with any government. A government can only associate a site with its own data.
+
+Only government organizations can import budget datasets.
     * [Creating & Administering a Government Site](Government-Organizations)
     * [Creating & Administering a Media Organization Site](Media-Organizations)
+
 ## Data
     * [Overview](Data-Overview)
     * [Core Data Objects] (Core-Data-Objects)
