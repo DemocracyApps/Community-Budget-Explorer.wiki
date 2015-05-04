@@ -12,7 +12,6 @@ GBE public sites are implemented using a [ReactJS](https://facebook.github.io/re
 
 The code for the framework (as well as for built-in components) is located in the [gbe/resources/js directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/js), starting with ``app.js``, which creates the top-level ``Site`` React component.
 
-### High-Level Overview
 The framework tries to follow a fairly pure (perhaps extreme) version of the React/Flux philosophy briefly described [here](http://fastfedora.com/presentations/intro-to-react/#1). In particular:
 
 1. All state changes are initiated by components (never by stores)
