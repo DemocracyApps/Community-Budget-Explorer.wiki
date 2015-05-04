@@ -2,7 +2,9 @@ Layouts are simple JSON specifications based on the Bootstrap grid. They are use
 
 A layout is defined by loading a JSON file. A few layouts are created automatically during platform seeding from the files in gbe/resources/definitions/layouts. New layouts can be added from the system administration Layouts tab (i.e., new layouts may only be added by a platform superuser). 
 
-The format of the layout file is simple. Here is the specification of the Three-Part layout:
+The format of the layout file is simple. It consists of a name, description, and a set of rows and columns. Each column should have an ID (for use in mapping components) and a class definition that specifies the Bootstrap grid classes (and any others that are relevant). 
+
+Here is the specification of the Three-Part layout:
 ```json
 {
   "name":"Three-Part",
@@ -31,5 +33,9 @@ The format of the layout file is simple. Here is the specification of the Three-
   ]
 }
 ```
+This generates the following layout:
+![Three-Part Layout Image](https://github.com/DemocracyApps/GBE-Docs/blob/master/images/three-part-layout.png)
+
+The addition of txt-danger and bg-danger classes to one of the cells is just to illustrate than any class may be added to a cell in a layout, not just bootstrap grid classes.
 
 
