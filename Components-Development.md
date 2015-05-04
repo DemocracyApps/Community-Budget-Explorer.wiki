@@ -1,3 +1,20 @@
+## Defining a New Display Component
+Right now, display components are defined during server initialization (in the [system seeder](https://github.com/DemocracyApps/GBE/blob/master/gbe/database/seeds/SystemSeeder.php)), so creating a new one requires re-initializing the system. This is pretty straightforward. You can simply run (from the gbe subdirectory on the server):
+
+     ./artisan migrate:rollback
+     ./artisan migrate --seed
+
+However, I expect to soon add the ability to upload the definition from the system administrative interface.
+
+On the server side, a component definition consists of a simple JSON configuration file (see examples in the [definitions directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/definitions/components)). The configuration object contains 3 items:
+* name - the name that will display for selection on a page
+* description - a description that will be displayed during selection as soon as I get around to adding it :-/.
+* data - an array of data definitions, as described below.
+
+Each data definition consists of a tag, a name, a description, and a type. The name and description are used on the configuration page of a component. The type is the type of data that is being described: card, cardset, dataset or multidataset. The tag is used within the React component implementation to access the data (obviously different data definitions must have distinct tags).
+
+This definition is used on the site administration pages to determine what information the user must configure for the component. It is used in the server-side code to determine what data to transmit to the the front-end app and how to organize it.
+
 ## Front-End Framework Overview
 GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of laying out all elements of the page, including display components, and also provides an interface for accessing data associated with a component without the need for the display component developer to work directly with server APIs. 
 
@@ -17,7 +34,7 @@ Before instantiating the _Site_, app.js also sets up 5 stores that the React com
 
 Rather than give an in-depth explanation of the React/Flux philosophy in general or the particular design decisions made here, I'll use some simple, but concrete component examples to document how the system works.
 
-## SimpleCard
+### SimpleCard
 
 The SimpleCard component is extremely simple. It takes a single card and displays its title and body.
 
@@ -25,7 +42,6 @@ Here is the code for SimpleCard in full:
 
 ```jsx
 import React from 'react';
-
 var cardStore = require('../stores/CardStore');
 
 var SimpleCard = React.createClass({
@@ -54,3 +70,4 @@ var SimpleCard = React.createClass({
 
 export default SimpleCard;
 ```
+The _propTypes_ property is standard for every GBE display component. It contains two items, _data_ and _stateId_. Since SimpleCard doesn't actually make use of the stateId, we'll leave discussion of it for the next section. 
