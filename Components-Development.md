@@ -13,4 +13,44 @@ Before instantiating the _Site_, app.js also sets up 5 stores that the React com
 * [StateStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/StateStore.js) - A store for component state information - see below
 * [CardStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/CardStore.js) - A store for card data - see below for details on how components can access it.
 * [DatasetStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/DataSetStore.js) - A read-only store for budget datasets. Components do not interact directly with this, rather they access datasets through the next store.
-[DataModelStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/DataModelStore.js) - A store for DataModels, which provide a representation of datasets and sets of datasets that are more easily consumable by components
+[DataModelStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/DataModelStore.js) - A store for DataModels, which provide a representation of datasets and sets of datasets that are more easily consumable by components.
+
+Rather than give an in-depth explanation of the React/Flux philosophy in general or the particular design decisions made here, I'll use some simple, but concrete component examples to document how the system works.
+
+## SimpleCard
+
+The SimpleCard component is extremely simple. It takes a single card and displays its title and body.
+
+Here is the code for SimpleCard in full:
+
+```
+import React from 'react';
+
+var cardStore = require('../stores/CardStore');
+
+var SimpleCard = React.createClass({
+
+    propTypes: {
+        data: React.PropTypes.object.isRequired,
+        stateId: React.PropTypes.number.isRequired
+    },
+
+    render: function() {
+        var card = cardStore.getCard(this.props.data['mycard'].ids[0]);
+        if (card == undefined) {
+            return <div key={this.props.key}>SimpleCard loading ...</div>
+        }
+        else {
+            return (
+                <div key={this.props.key}>
+                    <h1> {card.title} </h1>
+
+                    <p> {card.body} </p>
+                </div>
+            );
+        }
+    }
+});
+
+export default SimpleCard;
+```
