@@ -79,6 +79,7 @@ var cardStore = require('../stores/CardStore');
 var SimpleCard = React.createClass({
 
     propTypes: {
+        key: React.PropTypes.number.isRequired,
         data: React.PropTypes.object.isRequired,
         stateId: React.PropTypes.number.isRequired
     },
@@ -102,7 +103,9 @@ var SimpleCard = React.createClass({
 
 export default SimpleCard;
 ```
-The _propTypes_ property is standard for every GBE display component. It contains two items, _data_ and _stateId_. Since SimpleCard doesn't actually make use of the stateId, we'll leave discussion of it for the next section. 
+The _propTypes_ property is standard for every GBE display component. It contains three items: _key_, _data_ and _stateId_. Since SimpleCard doesn't actually make use of the stateId, we'll leave discussion of it for later. 
+
+The _key_ property is always provided to the component by ``BootstrapLayout`` - it should be assigned to a ``key`` property in the top-level element rendered by the component. This is used by React - failing to provide it will cause warnings when the code is run.
 
 The data property is a hash (by the tag specified in the component definition JSON file) containing information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.data['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order set on the server. 
 
