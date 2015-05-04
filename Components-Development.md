@@ -1,13 +1,13 @@
 One of the design goals for the GBE was to allow contributors to develop new visualization and other components for the platform without having to become familiar with the entire GBE architecture. The front-end framework is designed to realize that goal.
 
-Creating a new display component is, in principle, quite straightforward:
+Creating a new display component is, in principle, quite simple, consisting of just two steps:
 
-* Register the component definition on the server
-* Implement a ReactJS component following GBE conventions, which isolate the component both from its parent components (which is standard React philosophy) and from the complexities of getting data from the server.
+* [Server-Side Component Registration](Component-Registration)
+* [Client-Side Component Implementation](Component-Implementation)
 
-Before linking to pages that specifically document these two steps, we'll begin with an overview of the framework.
+Before reading those sections, however, the following overview is probably helpful.
 
-## Front-End Framework
+## Front-End Framework Overview
 GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of laying out all elements of the page, including display components, and also provides an interface for accessing data associated with a component without the need to work directly with server APIs. 
 
 The code for the framework (as well as for built-in components) is located in the [gbe/resources/js directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/js), starting with ``app.js``, which creates the top-level ``Site`` React component.
@@ -36,9 +36,5 @@ Before instantiating the ``Site``, ``app.js`` also sets up 5 stores that the Rea
 * [``CardStore``](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/CardStore.js) - A store for card data - see below for details on how components can access it.
 * [``DatasetStore``](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/DataSetStore.js) - A read-only store for budget datasets. Components do not interact directly with this, rather they access datasets through the next store.
 * [``DataModelStore``](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/DataModelStore.js) - A store for ``DataModel``s, which provide a representation of datasets and sets of datasets that are more easily consumable by components.
-
-[Server-Side Component Registration](Component-Registration)
-
-[Client-Side Component Implementation](Component-Implementation)
 
 
