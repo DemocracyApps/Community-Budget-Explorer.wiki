@@ -1,12 +1,12 @@
-## Defining a New Display Component Type on the Server
+## Server-Side Display Component Definition
 A display component definition consists of two parts: a server definition and the actual JSX/Javascript code that implements the component on the client. This section focuses on the server-side definition.
 
-Right now, display components definitions are initialized during server initialization (in the [system seeder](https://github.com/DemocracyApps/GBE/blob/master/gbe/database/seeds/SystemSeeder.php)), so creating a new one requires re-initializing the system. This is pretty straightforward. You can simply run (from the gbe subdirectory on the server):
+Right now, display components definitions are initialized during server initialization (in the [system seeder](https://github.com/DemocracyApps/GBE/blob/master/gbe/database/seeds/SystemSeeder.php)), so creating a new one requires re-initializing the system. This is straightforward; from the gbe subdirectory on the server, run:
 
      ./artisan migrate:rollback
      ./artisan migrate --seed
 
-However, I expect to soon add the ability to upload new component definitions from the system administrative interface.
+However, I expect to soon add the ability to upload new component definitions via the administrative interface.
 
 On the server, a component definition consists of a simple JSON configuration file (see examples in the [definitions directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/definitions/components)). The configuration object contains 3 items:
 * name - the name that will display for selection on a page.
@@ -33,11 +33,23 @@ The following is the component definition for the Multi-Year Table that is inclu
   ]
 }
 ```
-## Defining a New Display Component Type on the Client
-GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of laying out all elements of the page, including display components, and also provides an interface for accessing data associated with a component without the need for the display component developer to work directly with server APIs. 
+## Front-End Framework
+GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of laying out all elements of the page, including display components, and also provides an interface for accessing data associated with a component without the need to work directly with server APIs. 
 
 The code for the framework (as well as for built-in components) is located in the [gbe/resources/js directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/js), starting with app.js, which creates the top-level _Site_ React component.
 
+### High-Level Overview
+The framework tries to follow a fairly pure (perhaps extreme) version of the React/Flux philosophy briefly described [here](http://fastfedora.com/presentations/intro-to-react/#1). In particular:
+
+# All state changes are initiated by components (never by stores)
+# All state changes pass through the dispatcher and are stored in a state store outside the components
+# Re-rendering is controlled by a single component at the top and the entire app is re-rendered on any state change (although components may optimize performance through judicious use of ``shouldComponentUpdate``). 
+
+An advantage of the last item is that components need not register for change events from any of the stores - only the _Site_ component at the top of the hierarchy registers. 
+
+The framework also makes use of another idea alluded to in the presentation linked above, but not detailed. Components do not work directly with datasets downloaded from the server. Rather they work with a derived structure called a DataModel that transforms the dataset into a form more usable directly by components. The DataModel also takes care of caching "assets" to avoid expensive recomputation whenever possible, as well as managing the process of integrating multiple datasets into a single array as they arrive asynchronously from the server. 
+ 
+### Component Hierarchy
 The component hierarchy is straightforward. The _Site_ component is currently very bare bones - it includes a simple navigation menu with all the published pages of the site and a _BootstrapLayout_ component.
 
 The [_BootstrapLayout_](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/components/BootstrapLayout.js) component uses the [layout definition](Layouts) for the current page to create a Bootstrap-based grid, then creates and includes the React components associated with the presentation components assigned to each of the grid cells.
@@ -50,6 +62,7 @@ Before instantiating the _Site_, app.js also sets up 5 stores that the React com
 * [DatasetStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/DataSetStore.js) - A read-only store for budget datasets. Components do not interact directly with this, rather they access datasets through the next store.
 [DataModelStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/DataModelStore.js) - A store for DataModels, which provide a representation of datasets and sets of datasets that are more easily consumable by components.
 
+## Client-Side Display Component Definition
 Rather than give an in-depth explanation of the React/Flux philosophy in general or the particular design decisions made here, I'll use some simple, but concrete component examples to document how the system works.
 
 ### SimpleCard
