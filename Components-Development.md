@@ -23,7 +23,7 @@ The SimpleCard component is extremely simple. It takes a single card and display
 
 Here is the code for SimpleCard in full:
 
-```
+```jsx
 import React from 'react';
 
 var cardStore = require('../stores/CardStore');
