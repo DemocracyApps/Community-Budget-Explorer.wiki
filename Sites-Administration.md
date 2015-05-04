@@ -40,8 +40,11 @@ Cards provide all of the non-budget-data content of the site. Any given front-en
 
 Clicking on the title of a page on the Pages tab takes you to the administration section for that page. Clicking on the _Edit_ button allows you to change the page short name, description or layout.
 
-The main page allows you to add new presentation components and assign them to sections of the layout. In the example below, 
+The main page allows you to add new presentation components and assign them to sections of the layout. In the example below, we use a three-part layout, have added 3 components, a simple card, a slideshow, and a multi-year table and added them to the top-left, top-right and bottom sections of the layout, respectively (the Three-Part layout and these 3 simple component types come out-of-the-box with the platform). The drop-down menus can be used to reassign components to other cells in the layout (or to leave them unassigned). Multiple components may be assigned to a single cell - they will be placed one after another on the public page.
 
+![Page admin example](https://github.com/DemocracyApps/GBE-Docs/blob/master/images/page-admin.png)
+
+Note: the layouts are based on the Bootstrap grid. See the section on creating new layouts.
 
 ### Configuring a Component
 TBD
