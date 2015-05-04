@@ -11,7 +11,7 @@ If you are creating a site from a media organization page, you must also select 
 
 Click the _Save_ button.
 
-## Site Administration
+## Main Site Administration Tabs
 The administration area for a site contains three tabs.
 
 ### Site Settings
@@ -36,4 +36,14 @@ A drag-and-drop interface is provided to order cards within a card set. When a c
 
 Cards provide all of the non-budget-data content of the site. Any given front-end display component may be assigned an arbitrary number of card sets or individual cards. See sections on assigning data to components and on creating new components for more information.
 
-##
+## Page Administration
+
+Clicking on the title of a page on the Pages tab takes you to the administration section for that page. Clicking on the _Edit_ button allows you to change the page short name, description or layout.
+
+The main page allows you to add new presentation components and assign them to sections of the layout. In the example below, 
+
+
+### Configuring a Component
+TBD
+
+
