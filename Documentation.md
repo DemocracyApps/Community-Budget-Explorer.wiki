@@ -1,8 +1,10 @@
+The current documentation is still largely targeted at developers who will be setting up their own GBE server or working with DemocracyApps to set up a site on gbe.democracyapps.org. If you are interested in getting help to add your own community to the platform, please email Eric Jackson (eric.jackson@democracyapps.us).
 
 ## Sites
-This is it.
+The ability to create a website that presents a municipal or county budget in ways that are accessible and useful for citizens, media organizations and civic organizations is the goal of the GBE. 
 
     * [Creating and Administering Sites](Sites-Administration)
+    * [Mapping a Site to a Separate URL](Site-Mapping)
     * [Creating New Layouts](Layouts)
     * [Creating a New Site Component](Components-Development)
 ## Organizations
