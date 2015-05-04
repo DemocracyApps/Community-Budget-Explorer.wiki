@@ -1,5 +1,16 @@
 The current documentation is targeted at developers who will set up their own GBE server or work with DemocracyApps to set up a site on gbe.democracyapps.org. If you are interested in getting help to add your own community to the platform, please email Eric Jackson (eric.jackson@democracyapps.us).
 
+Note that all references to development directories are with respect to the top-level cloned directory. For example, if you clone this repository to /home/GBE, then _.env_ refers to /home/GBE/.env and _gbe/resources/js/app.js_ refers to /home/GBE/gbe/resources/js/app.js.
+
+## Initial installation
+If you follow the installation instructions in the main README, you will have a server set up with an administrative superuser (username admin@democracyapps.us, password _training01_), the Asheville government organization and sample data, and a sample media organization (Asheville Citizen-Times).
+
+If you want to enable new users to be invited, you will need to set up outgoing email in the gbe/config/mail.php and .env files. If you want to allow login via Facebook, you must register a Facebook app and record the information in the .env file.
+
+## Users & Accounts
+
+Any visitor can create an account by registering with an email and password or via Facebook (assuming that a Facebook app has been registered). At present, however, users not associated with an organization can't really do anything on the platform.
+
 ## Sites
 Creating websites that make municipal or county budgets accessible and useful for citizens, media organizations and civic organizations is the primary purpose of the GBE. 
 
