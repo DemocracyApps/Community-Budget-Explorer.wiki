@@ -7,13 +7,30 @@ Right now, display components are defined during server initialization (in the [
 However, I expect to soon add the ability to upload the definition from the system administrative interface.
 
 On the server side, a component definition consists of a simple JSON configuration file (see examples in the [definitions directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/definitions/components)). The configuration object contains 3 items:
-* name - the name that will display for selection on a page
-* description - a description that will be displayed during selection as soon as I get around to adding it :-/.
+* name - the name that will display for selection on a page.
+* description - a description that will be displayed during configuration of the component.
 * data - an array of data definitions, as described below.
 
 Each data definition consists of a tag, a name, a description, and a type. The name and description are used on the configuration page of a component. The type is the type of data that is being described: card, cardset, dataset or multidataset. The tag is used within the React component implementation to access the data (obviously different data definitions must have distinct tags).
 
 This definition is used on the site administration pages to determine what information the user must configure for the component. It is used in the server-side code to determine what data to transmit to the the front-end app and how to organize it.
+
+The following is the component definition for the Multi-Year Table that is included out of the box. It is used to create a configuration form that lets the user select multiple datasets.
+
+```json
+{
+  "name":"MultiYearTable",
+  "description": "A table of budget items over multiple years.",
+  "data": [
+    {
+      "tag":"alldata",
+      "name":"Datasets for the MultiYearTable Show Card Set",
+      "description":"Add datasets in any order - sequencing is handled by the front-end component.",
+      "type":"multidataset"
+    }
+  ]
+}
+```
 
 ## Front-End Framework Overview
 GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of laying out all elements of the page, including display components, and also provides an interface for accessing data associated with a component without the need for the display component developer to work directly with server APIs. 
