@@ -1,5 +1,5 @@
 ## Front-End Framework Overview
-GBE public sites are implemented using a ReactJS/Flux-based framework that delivers the site as a single-page app (SPA). The framework takes care of all standard components of the page, including layout of components on the page, as well as providing an interface for accessing any data associated with a component without any need for the component developer to work directly with the server APIs. 
+GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of all standard components of the page, including layout of components on the page, as well as providing an interface for accessing any data associated with a component without any need for the component developer to work directly with the server APIs. 
 
 The code for the framework (as well as for built-in components) is located in the [gbe/resources/js directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/js) (which is transpiled via gulp into bundle.js in the public js directory), starting with app.js, which creates the top-level _Site_ React component.
 
