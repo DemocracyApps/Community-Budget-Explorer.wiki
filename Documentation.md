@@ -11,6 +11,10 @@ If you want to enable new users to be invited, you will need to set up outgoing 
 
 Any visitor can create an account by registering with an email and password or via Facebook (assuming that a Facebook app has been registered). At present, however, users not associated with an organization can't really do anything on the platform.
 
+Users can be added to an organization (government or media company) by the superuser or by any administrative user of that organization. If the user is already registered on the platform, they will simply be enabled. If not, an email will be generated to invite them to confirm their account.
+
+If a user has administrative rights for the system or for an organization, links to the appropriate administrative pages will appear in their Admin menu. Note that if someone has rights to multiple organizations of the same type, e.g., two governments, only one will appear, but they will still have access to the other directly via the URL (later we can add a personal "Organizations" page if this is becomes an issue).
+
 ## Sites
 Creating websites that make municipal or county budgets accessible and useful for citizens, media organizations and civic organizations is the primary purpose of the GBE. 
 
