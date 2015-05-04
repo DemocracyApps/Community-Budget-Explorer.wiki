@@ -41,9 +41,9 @@ The code for the framework (as well as for built-in components) is located in th
 ### High-Level Overview
 The framework tries to follow a fairly pure (perhaps extreme) version of the React/Flux philosophy briefly described [here](http://fastfedora.com/presentations/intro-to-react/#1). In particular:
 
-# All state changes are initiated by components (never by stores)
-# All state changes pass through the dispatcher and are stored in a state store outside the components
-# Re-rendering is controlled by a single component at the top and the entire app is re-rendered on any state change (although components may optimize performance through judicious use of ``shouldComponentUpdate``). 
+1. All state changes are initiated by components (never by stores)
+2. All state changes pass through the dispatcher and are stored in a state store outside the components
+3. Re-rendering is controlled by a single component at the top and the entire app is re-rendered on any state change (although components may optimize performance through judicious use of ``shouldComponentUpdate``). 
 
 An advantage of the last item is that components need not register for change events from any of the stores - only the _Site_ component at the top of the hierarchy registers. 
 
