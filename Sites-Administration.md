@@ -3,7 +3,7 @@
 
 To create a new site from the administrative section of either a government or a media organization, navigate to the _Sites_ tab and click on the _Add Site_ button. 
 
-Select a _slug_ or short name to be used for the site. This must be unique across all sites on the platform and cannot later be edited. The public site will appear in http://serverdomain/sites/_slug_.
+Select a _slug_ or short name to be used for the site. This must be unique across all sites on the platform and cannot later be edited. The public site will appear in http://serverdomain/sites/_slug_. Pages on the site are accessible via http://serverdomain/sites/_slug_/_page-short-name_.
 
 Give the site a name - this will be used as the site title. It may be edited later.
 
