@@ -24,7 +24,7 @@ A site is tied to budget data for one government entity, but there can be many d
 
 * [Creating and Administering Sites](Sites-Administration)
 * [Mapping a Site to a Separate URL](Site-Mapping)
-* [Creating New Layouts](Layouts)
+* [Creating a New Layout](Layouts)
 * [Creating a New Site Presentation Component](Components-Development)
 
 ## Organizations
