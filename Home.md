@@ -8,7 +8,7 @@ This project is in active development. If you are interested in helping or just 
 
 ## Purpose
 
-Build on the 2014 success of the [Asheville Budget Site](http://www.avlbudget.org) to offer a low-cost software-as-a-service version available not only to larger cities, but also to smaller municipalities and counties that have neither the IT staff nor the local developer community to pull it off by themselves.
+Build on the 2014 success of the [Asheville Budget Site](http://www.avlbudget.org) to offer a low-cost software-as-a-service version available not only to larger cities, but also to smaller municipalities and counties that have neither the IT staff nor the local developer community to pull it off by themselves. A second goal is to make the platform more usable by partners like local media or civic organizations.
 
 ## Work to be done
 
