@@ -22,10 +22,10 @@ A site consists of a set of pages. Each page is assigned a layout that has some 
 
 A site is tied to budget data for one government entity, but there can be many different sites associated with the same data. Currently only government and media organization users can create sites, but it's straightforward to extend the ability to other organizations or even individual users.
 
-    * [Creating and Administering Sites](Sites-Administration)
-    * [Mapping a Site to a Separate URL](Site-Mapping)
-    * [Creating New Layouts](Layouts)
-    * [Creating a New Site Presentation Component](Components-Development)
+* [Creating and Administering Sites](Sites-Administration)
+* [Mapping a Site to a Separate URL](Site-Mapping)
+* [Creating New Layouts](Layouts)
+* [Creating a New Site Presentation Component](Components-Development)
 
 ## Organizations
 There are two types of organizations in the GBE: governments and media organizations. 
