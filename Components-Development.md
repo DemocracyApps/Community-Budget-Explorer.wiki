@@ -54,6 +54,7 @@ The component hierarchy is straightforward. The _Site_ component is currently ve
 
 The [_BootstrapLayout_](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/components/BootstrapLayout.js) component uses the [layout definition](Layouts) for the current page to create a Bootstrap-based grid, then creates and includes the React components associated with the presentation components assigned to each of the grid cells.
 
+### Stores
 Before instantiating the _Site_, app.js also sets up 5 stores that the React components can use (following the Flux paradigm):
 
 * [ConfigStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/ConfigStore.js) - A read-only store containing any configuration information for the Site or its presentation components
@@ -63,7 +64,7 @@ Before instantiating the _Site_, app.js also sets up 5 stores that the React com
 [DataModelStore](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/stores/DataModelStore.js) - A store for DataModels, which provide a representation of datasets and sets of datasets that are more easily consumable by components.
 
 ## Client-Side Display Component Definition
-Rather than give an in-depth explanation of the React/Flux philosophy in general or the particular design decisions made here, I'll use some simple, but concrete component examples to document how the system works.
+We'll use some simple, but concrete component examples to document how display components are to be implemented.
 
 ### SimpleCard
 
