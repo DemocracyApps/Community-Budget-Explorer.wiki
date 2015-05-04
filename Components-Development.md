@@ -1,4 +1,4 @@
-## Defining a New Display Component on the Server
+## Defining a New Display Component Type on the Server
 A display component definition consists of two parts: a server definition and the actual JSX/Javascript code that implements the component on the client. This section focuses on the server-side definition.
 
 Right now, display components definitions are initialized during server initialization (in the [system seeder](https://github.com/DemocracyApps/GBE/blob/master/gbe/database/seeds/SystemSeeder.php)), so creating a new one requires re-initializing the system. This is pretty straightforward. You can simply run (from the gbe subdirectory on the server):
@@ -33,8 +33,7 @@ The following is the component definition for the Multi-Year Table that is inclu
   ]
 }
 ```
-
-## Front-End Framework Overview
+## Defining a New Display Component Type on the Client
 GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of laying out all elements of the page, including display components, and also provides an interface for accessing data associated with a component without the need for the display component developer to work directly with server APIs. 
 
 The code for the framework (as well as for built-in components) is located in the [gbe/resources/js directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/js), starting with app.js, which creates the top-level _Site_ React component.
@@ -90,3 +89,7 @@ var SimpleCard = React.createClass({
 export default SimpleCard;
 ```
 The _propTypes_ property is standard for every GBE display component. It contains two items, _data_ and _stateId_. Since SimpleCard doesn't actually make use of the stateId, we'll leave discussion of it for the next section. 
+
+The data property is a hash (by the tag specified in the component definition JSON file) containing information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.data['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order set on the server. 
+
+Cards are accessed from the CardStore, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so cardStore.getCard() should not actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available. 
