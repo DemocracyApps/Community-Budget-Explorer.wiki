@@ -49,11 +49,12 @@ A _card_ (and sets of cards) are used for static content like text, images, etc.
 The links below dive deeper into the creation and structure of datasets. Cards are further documented in the section on [creating and administering sites](Sites-Administration).
 
 * [Core Data Objects] (Core-Data-Objects)
-* [Data Transformations] (Transformations)
 * [Input Data Processing](Input-Processing)
 * [Public Data API](Public-Server-API)
 
+The following section documents functionality that still needs to be implemented:
 
+* [Data Transformations] (Transformations)
 
 
 
