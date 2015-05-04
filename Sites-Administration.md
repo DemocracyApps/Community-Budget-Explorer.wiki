@@ -29,6 +29,8 @@ To create a new page, click the _New Page_ button and fill out the following inf
 
 By default, the page will be included in navigation menus, but this may be disabled on the pages tab.
 
+Note that configuring pages involves selecting layouts and components. These can only be created right now by a superuser (or a developer) and there is no catalog showing what they are. That's something to be added as soon as we have figured out site styling/design and have a few reasonable-looking components. I'll soon create an issue for this.
+
 ### Cards
 This is a straightforward interface for creating sets of cards and adding cards to them (a card must belong to a card set). The interface is not quite complete - for now, it only accepts a title and body, but we'll soon add in the image and link fields.
 
