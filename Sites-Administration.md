@@ -36,7 +36,9 @@ This is a straightforward interface for creating sets of cards and adding cards 
 
 A drag-and-drop interface is provided to order cards within a card set. When a card set is delivered to a front-end component, this is the order in which the cards will appear.
 
-Cards provide all of the non-budget-data content of the site. Any given front-end display component may be assigned an arbitrary number of card sets or individual cards. See sections on assigning data to components and on creating new components for more information.
+Cards provide all of the non-budget-data content of the site. Right now the card body is just plain text. I'll probably add the ability to use Markdown (we already have a Markdown preprocessor that we can use), but I'd really prefer a WYSIWYG editor, probably either the [Laravel Editor package](https://github.com/Vinelab/laravel-editor) or [Redactor](http://imperavi.com/redactor/). I know that these integrate nicely with Laravel.
+
+Any given front-end display component may be assigned an arbitrary number of card sets or individual cards. See sections on assigning data to components and on creating new components for more information.
 
 ## Page Administration
 
