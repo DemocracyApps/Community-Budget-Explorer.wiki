@@ -5,7 +5,7 @@ Creating a new display component is, in principle, quite simple, consisting of j
 * [Server-Side Component Registration](Component-Registration)
 * [Client-Side Component Implementation](Component-Implementation)
 
-Before reading those sections, however, the following overview is probably helpful.
+Before reading those sections, however, the following overview may be helpful.
 
 ## Front-End Framework Overview
 GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of laying out all elements of the page, including display components, and also provides an interface for accessing data associated with a component without the need to work directly with server APIs. 
