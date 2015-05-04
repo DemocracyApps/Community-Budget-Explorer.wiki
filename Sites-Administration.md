@@ -42,11 +42,23 @@ Clicking on the title of a page on the Pages tab takes you to the administration
 
 The main page allows you to add new presentation components and assign them to sections of the layout. In the example below, we use a three-part layout, have added 3 components, a simple card, a slideshow, and a multi-year table and added them to the top-left, top-right and bottom sections of the layout, respectively (the Three-Part layout and these 3 simple component types come out-of-the-box with the platform). The drop-down menus can be used to reassign components to other cells in the layout (or to leave them unassigned). Multiple components may be assigned to a single cell - they will be placed one after another on the public page.
 
+The layout and the component assignments are illustrated at the bottom of the page.
+
 ![Page admin example](https://github.com/DemocracyApps/GBE-Docs/blob/master/images/page-admin.png)
 
 Note: the layouts are based on the Bootstrap grid. See the section on creating new layouts.
 
 ### Configuring a Component
-TBD
+
+Clicking the _Configure_ link to the right of a component lets you set the configuration and data for a component. Each component defines the types of data (cards or datasets) that it expects. A component may require one more more of the following:
+
+* Card - The configuration interface lets you select a card set and a card within it.
+* Card Set - The configuration interface lets you select a card set.
+* Dataset - The configuration interface lets you select a single available dataset.
+* Dataset List - The configuration provides a multi-select control for selecting multiple available datasets.
+
+See the section on creating new components for more information. Note that, at the moment, the only configuration available for components is card or dataset assignments. When/if the need for more configuration arises, we'll add to the configuration interface.
+
+
 
 
