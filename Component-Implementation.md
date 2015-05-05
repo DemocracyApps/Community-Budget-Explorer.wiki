@@ -6,7 +6,7 @@ We'll use some simple, but concrete component examples to document how display c
 
 The ``SimpleCard`` component is extremely simple. It takes a single card and displays its title and body.
 
-Here is the code for ``SimpleCard`` in full:
+Here is the JSX code for ``SimpleCard`` in full:
 
 ```jsx
 import React from 'react';
