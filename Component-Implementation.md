@@ -62,9 +62,28 @@ The ``MultiYearTable`` component illustrates two more advanced key aspects of th
 #### Properties
 Properties here fall into two groups: the ones that are standard for all display components (``key``, ``data``, and ``stateId``) and those that are specific to this component, which are set locally.
 
+There are two new properties specific to this component:
+
+* ``accountTypes`` - these are used in the ``select`` element for selecting revenue or expense data
+* ``dataInitialization`` - the initial configuration (or command) to pass into the ``DataModel`` that determines the base data configuration that will be used (more below).
+
 _IMPORTANT NOTE_: There will obviously be cases where component-specific properties will need to be set on the server. I have not yet implemented this within the administrative interface, but I expect to pass down through something like a ``componentProps`` property, just as the component data is passed in. This is relatively easy, but I want to have a specific requirement for this before doing it. Let [me](https://github.com/ejaxon) know if you have need of this.
 
+#### Data Initialization
 
-#### DataModel Interface
+Another difference from the previous components is the need for data initialization. The process here will apply to any component that uses dataset data.
 
-The DataModel interface 
+In ``componentWillMount``, the component uses the ``ApiActions`` module to fire off requests to the server for the data it will need (note that the IDs are accessed in props via the ``alldata`` tag in exactly the same way as for card data above). Rather than handle receipt and processing of the datasets directly, however, the component creates a ``DataModel`` to take care of this. It passes in the IDs of the datasets to be managed (in this case there are more than one), along with the initialization to be used. The initialization has two specifications: ``hierarchy``, which specifies that only the Fund, Department, and Division categories are to be used and in that order; and ``accountTypes``, which specifies that only revenue and expense accounts are to be retained. This causes the ``DataModel`` to filter out all other account data and to aggregate all any additional categories (e.g., Cost Center) under the Division category.
+
+The ID of the data model created is the only state that is stored locally.
+
+The last line of ``componentWillMount`` leads us to the next important topic.
+
+#### Handling Component State
+
+The ``MultiYearTable`` component has state that affects what data is displayed and changes in that state are linked to a ``select`` element. In most tutorials on React, this would be handled with a local state variable that would  provide the current select value and be modified by the ``select`` element's ``onChange`` event handler.
+
+In the GBE framework, however, local component state should only be used when necessary to optimize interactive response. Otherwise, as here, all state changes pass through the dispatcher and the state itself is accessed during rendering through the ``StateStore``.
+
+XXX
+The DataModel interface i
