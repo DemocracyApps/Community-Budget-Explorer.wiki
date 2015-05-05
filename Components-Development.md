@@ -1,4 +1,4 @@
-One of the design goals for the GBE was to allow contributors to develop new visualization and other components for the platform without having to become familiar with the entire GBE architecture. The front-end framework is designed to realize that goal.
+One of the design goals for the GBE was to allow contributors to develop new visualization and other components for the platform without having to become familiar with the entire GBE architecture. The front-end framework is designed to realize that goal. This is the first iteration, so ideas for improving are welcome!
 
 Creating a new display component is, in principle, quite simple, consisting of just two steps:
 
