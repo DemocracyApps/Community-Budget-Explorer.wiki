@@ -15,12 +15,12 @@ var cardStore = require('../stores/CardStore');
 var SimpleCard = React.createClass({
 
     propTypes: {
-        data: React.PropTypes.object.isRequired,
+        componentData: React.PropTypes.object.isRequired,
         stateId: React.PropTypes.number.isRequired
     },
 
     render: function() {
-        var card = cardStore.getCard(this.props.data['mycard'].ids[0]);
+        var card = cardStore.getCard(this.props.componentData['mycard'].ids[0]);
         if (card == undefined) {
             return <div>SimpleCard loading ...</div>
         }
@@ -37,9 +37,9 @@ var SimpleCard = React.createClass({
 
 export default SimpleCard;
 ```
-The ``propTypes`` property is standard for every GBE display component. It contains two items: ``data`` and ``stateId``. Since ``SimpleCard`` doesn't actually make use of ``stateId``, we'll leave discussion of it for later. 
+The ``propTypes`` property is standard for every GBE display component. It contains two items: ``componentData`` and ``stateId``. Since ``SimpleCard`` doesn't actually make use of ``stateId``, we'll leave discussion of it for later. 
 
-The ``data`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] (Component-Registration)). The associated object contains information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.data['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order established on the server. Here, of course, the array has just a single ID.
+The ``componentData`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] (Component-Registration)). The associated object contains information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.componentData['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order established on the server. Here, of course, the array has just a single ID.
 
 Cards are accessed from the ``CardStore``, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so ``cardStore.getCard()`` should not actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available. 
 
@@ -53,17 +53,17 @@ The ``SlideShow`` component is, however, a useful example of a React component b
 
 The ``MultiYearTable`` component illustrates two more advanced key aspects of the front-end framework: the ``DataModel`` interface and externalization of state. The code can be viewed [here](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/components/MultiYearTable.js).
 
-``MultiYearTable`` creates a simple table with all the rows of data associated with a multi-year dataset, aggregated over a sub-set of categories and restricted to just Expense and Revenue accounts. In addition to the table, the component presents the user with a drop-down to toggle between revenue and expense data.
+``MultiYearTable`` creates a simple table with all the rows of data associated with a multi-year dataset, aggregated over a sub-set of categories, restricted to just Expense and Revenue accounts, and thresholded to include only those line items totaling at least $0.01 in some year. In addition to the table, the component presents the user with a drop-down to toggle between revenue and expense data.
 
 #### Properties
-Properties here fall into two groups: the ones that are standard for all display components (``key``, ``data``, and ``stateId``) and those that are specific to this component, which are set locally.
+Properties here fall into two groups: the ones that are standard for all display components (``componentData``, and ``stateId``) and those that are specific to this component, which are set locally.
 
 There are two new properties specific to this component:
 
 * ``accountTypes`` - these are used in the ``select`` element for selecting revenue or expense data
 * ``dataInitialization`` - the initial configuration (or command) to pass into the ``DataModel`` that determines the base data configuration that will be used (more below).
 
-_IMPORTANT NOTE_: There will obviously be cases where component-specific properties will need to be set on the server. I have not yet implemented this within the administrative interface, but I expect to pass down through something like a ``componentProps`` property, just as the component data is passed in. This is relatively easy, but I want to have a specific requirement for this before doing it. Let [me](https://github.com/ejaxon) know if you have need of this.
+_IMPORTANT NOTE_: There will obviously be cases where component-specific properties will need to be set on the server. I have not yet implemented this within the administrative interface, but I expect to pass down through something like a ``componentProps`` property, just as the component data is passed in via ``componentData``. This is relatively easy, but I want to have a specific requirement for this before doing it. Let [me](https://github.com/ejaxon) know if you have need of this.
 
 #### Data Initialization
 
