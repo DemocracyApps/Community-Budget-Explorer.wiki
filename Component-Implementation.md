@@ -120,3 +120,8 @@ There are a couple obvious advantages to handling state this way. First, because
 Any change to the state store results in re-rendering of the entire app. In some cases this may be expensive, particularly around data-driven visualizations, etc. The ``MultiYearTable`` component illustrates one way to avoid recomputing things if there's been no change.
 
 After a ``DataModel`` has been initialized, the output depends only on the commands passed into ``getData``. So in ``shouldComponentUpdate`` we can check whether either the data has changed (perhaps because an additional dataset has been received from the server and processed into the model) or the command that we intend to send is different from the last one that the data model processed. In this case, the component need not track anything at all - it simply needs to know what the current request is and how to render given current state.
+
+## Final Thoughts
+
+This is a first iteration on both this documentation and on the framework. Please reach out (Twitter: @ejaxon) and let me know how to improve.
+
