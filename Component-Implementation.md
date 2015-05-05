@@ -39,7 +39,7 @@ export default SimpleCard;
 ```
 The ``propTypes`` property is standard for every GBE display component. It contains two items: ``data`` and ``stateId``. Since ``SimpleCard`` doesn't actually make use of ``stateId``, we'll leave discussion of it for later. 
 
-The ``data`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] containing information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.data['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order set on the server. 
+The ``data`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] (Component-Registration)). The associated object contains information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.data['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order established on the server. Here, of course, the array has just a single ID.
 
 Cards are accessed from the ``CardStore``, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so ``cardStore.getCard()`` should not actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available. 
 
@@ -51,9 +51,9 @@ The ``SlideShow`` component is, however, a useful example of a React component b
 
 ### MultiYearTable
 
-The ``MultiYearTable`` component illustrates two more advanced key aspects of the front-end framework: the ``DataModel`` interface and our method for handling interactivity that requires state. The code can be viewed [here](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/components/MultiYearTable.js).
+The ``MultiYearTable`` component illustrates two more advanced key aspects of the front-end framework: the ``DataModel`` interface and externalization of state. The code can be viewed [here](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/components/MultiYearTable.js).
 
-``MultiYearTable`` creates a simple table with all the rows of data associated with a multi-year dataset. It specifies a sub-set of categories that are to be maintained. The data is aggregated over all other categories (except 'Account' - see note at the end of this page). It also restricts to just Expense and Revenue accounts and shows only one or the other at a time. In addition to the table, the component presents the user with a drop-down to toggle between revenue and expense data.
+``MultiYearTable`` creates a simple table with all the rows of data associated with a multi-year dataset, aggregated over a sub-set of categories and restricted to just Expense and Revenue accounts. In addition to the table, the component presents the user with a drop-down to toggle between revenue and expense data.
 
 #### Properties
 Properties here fall into two groups: the ones that are standard for all display components (``key``, ``data``, and ``stateId``) and those that are specific to this component, which are set locally.
