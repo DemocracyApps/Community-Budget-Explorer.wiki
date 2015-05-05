@@ -85,7 +85,38 @@ The last line of ``componentWillMount`` leads us to the next important topic.
 
 The ``MultiYearTable`` component has state that affects what data is displayed and changes in that state are linked to a ``select`` element. In most tutorials on React, this would be handled with a local state variable that would  provide the current select value and be modified by the ``select`` element's ``onChange`` event handler.
 
-In the GBE framework, however, local component state should only be used when necessary to optimize interactive response. Otherwise, as here, all state changes pass through the dispatcher and the state itself is accessed during rendering through the ``StateStore``.
+In the GBE framework, however, intern component state should only be used when necessary to optimize interactive response. Otherwise, as here, all state changes pass through the dispatcher and the state itself is accessed during rendering through the ``StateStore``.
 
-XXX
-The DataModel interface i
+During initialization of the app, every component is assigned a unique ID that it can use to access the state store. For the ``MultiYearTable``, there is only one state value, namely which account type is selected. We register this state value in ``componentWillMount`` with the call
+
+```jsx
+        stateStore.setComponentState(this.props.stateId, {selectedItem: AccountTypes.REVENUE});
+```
+
+and then access it in the ``render()`` function with: 
+
+```jsx
+        var selectedItem = stateStore.getComponentStateValue(this.props.stateId, 'selectedItem');
+```
+
+The significant point here though is the method for registering a change as a result of user interaction. We set ``onChange={this.onSelectChange}`` in the ``select`` element, where the ``onSelectChange`` method is defined as follows:
+
+```jsx
+    onSelectChange: function(e) {
+        dispatcher.dispatch({
+            actionType: ActionTypes.COMPONENT_STATE_CHANGE,
+            payload: {
+                id: this.props.stateId,
+                name: 'selectedItem',
+                value: Number(e.target.value)
+            }
+        });
+    }
+```
+There are a couple obvious advantages to handling state this way. First, because all state changes flow through a single dispatcher, it is trivial to implement something like logging. We may also save out the state of the entire application and recreate it at some other time, something that would be impossible if state were stored internally by each component. 
+
+#### Optimizing Out Unnecessary Re-Rendering
+
+Any change to the state store results in re-rendering of the entire app. In some cases this may be expensive, particularly around data-driven visualizations, etc. The ``MultiYearTable`` component illustrates one way to avoid recomputing things if there's been no change.
+
+After a ``DataModel`` has been initialized, the output depends only on the commands passed into ``getData``. So in ``shouldComponentUpdate`` we can check whether either the data has changed (perhaps because an additional dataset has been received from the server and processed into the model) or the command that we intend to send is different from the last one that the data model processed. In this case, the component need not track anything at all - it simply needs to know what the current request is and how to render given current state.
