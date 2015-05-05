@@ -56,9 +56,3 @@ The following section documents functionality that still needs to be implemented
 
 * [Data Transformations] (Transformations)
 
-
-
-  * [Public Pages](Public-Pages)
-  * [Administration](Administration)
-
-
