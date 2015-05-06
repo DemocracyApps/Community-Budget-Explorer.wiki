@@ -1,5 +1,9 @@
 The current documentation is targeted at developers who will set up their own GBE server or work with DemocracyApps to set up a site on gbe.democracyapps.org. If you are interested in getting help to add your own community to the platform, please email Eric Jackson (eric.jackson@democracyapps.us).
 
+This documentation is a work in progress. Please contact me when you find something confusing, incomplete or incorrect and I will fix it as quickly as I can.
+
+The code too is very much a work in progress and you will undoubtedly find not only bugs, but gaps in implementation. For example, you may infer from the existence of a _Delete_ button that it will delete something. If you find that it does not, please let me know - I may not have gotten around to implementing it. In most cases, I can turn it around in a very short time if I know someone needs it. Similarly for any functionality that is necessary for you to make your contribution. 
+
 Note that all references to development directories are with respect to the top-level cloned directory. For example, if you clone this repository to /home/GBE, then _.env_ refers to /home/GBE/.env and _gbe/resources/js/app.js_ refers to /home/GBE/gbe/resources/js/app.js.
 
 ## Initial installation
