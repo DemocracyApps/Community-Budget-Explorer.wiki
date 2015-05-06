@@ -6,6 +6,8 @@ The code too is very much a work in progress and you will undoubtedly find not o
 
 Note that all references to development directories are with respect to the top-level cloned directory. For example, if you clone this repository to /home/GBE, then _.env_ refers to /home/GBE/.env and _gbe/resources/js/app.js_ refers to /home/GBE/gbe/resources/js/app.js.
 
+If you are primarily interested in contributing to front-end development (e.g., visualizations), most of the information you'll want is the **Sites** section below.
+
 ## Initial installation
 If you follow the installation instructions in the main README, you will have a server set up with an administrative superuser (username admin@democracyapps.us, password _democracy01_), the Asheville government organization and sample data, and a sample media organization (Asheville Citizen-Times).
 
