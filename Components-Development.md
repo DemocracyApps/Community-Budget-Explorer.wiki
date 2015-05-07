@@ -1,13 +1,6 @@
+## Front-End Framework Overview
 One of the design goals for the GBE was to allow contributors to develop new visualization and other components for the platform without having to become familiar with the entire GBE architecture. The front-end framework is designed to realize that goal. This is the first iteration, so ideas for improving are welcome!
 
-Creating a new display component is, in principle, quite simple, consisting of just two steps:
-
-* [Server-Side Component Registration](Component-Registration)
-* [Client-Side Component Implementation](Component-Implementation)
-
-Before reading those sections, however, the following overview may be helpful.
-
-## Front-End Framework Overview
 GBE public sites are implemented using a [ReactJS](https://facebook.github.io/react/docs/getting-started.html)/[Flux](https://facebook.github.io/flux/docs/overview.html#content)-based framework that delivers the site as a single-page app (SPA). The framework takes care of laying out all elements of the page, including display components, and also provides an interface for accessing data associated with a component without the need to work directly with server APIs. The server side component registration ensures that proper data is packaged and delivered for use by individual components.
 
 The code for the framework (as well as for built-in components) is located in the [gbe/resources/js directory](https://github.com/DemocracyApps/GBE/tree/master/gbe/resources/js), starting with ``app.js``, which creates the top-level ``Site`` React component. The platform uses Gulp to compile, consolidate and minify JSX, JS and CSS files. Just run ``gulp`` in the ``gbe`` directory to recompile everything into the public directory (or run ``gulp watch`` while developing to have it automatically re-process as you change files).
@@ -38,3 +31,10 @@ Before instantiating the ``Site``, ``app.js`` also sets up 5 stores that the Rea
 
 See the [Client-Side Component Implementation](Component-Implementation) section for further details on their use.
 
+## Creating a New Display Component
+Creating a new display component is, in principle, quite simple, consisting of just two steps:
+
+* [Server-Side Component Registration](Component-Registration)
+* [Client-Side Component Implementation](Component-Implementation)
+
+Before reading those sections, however, the following overview may be helpful.
