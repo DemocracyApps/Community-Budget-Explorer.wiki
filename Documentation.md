@@ -3,7 +3,9 @@
 * [Introduction](Documentation#introduction)
 * [Initial Installation](Documentation#initial-installation)
 * [Users & Accounts](Documentation#users--accounts)
-
+* [Sites](Documentation#sites)
+* [Organizations](Documentation#organizations)
+* [Data](Documentation#data)
 ## Introduction
 The current documentation is targeted at developers who will set up their own GBE server or work with DemocracyApps to set up a site on a server we manage. If you are interested in getting help to add your own community to the platform, please email Eric Jackson (eric.jackson@democracyapps.us).
 
