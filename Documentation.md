@@ -86,6 +86,7 @@ The links below dive deeper into the creation and structure of datasets. Cards a
 * [Core Data Objects] (Core-Data-Objects)
 * [Input Data Processing](Input-Processing)
 * [Public Data API](Public-Server-API)
+* [Asheville Sample Dataset](Asheville-Dataset)
 
 The following section documents functionality that still needs to be implemented:
 
