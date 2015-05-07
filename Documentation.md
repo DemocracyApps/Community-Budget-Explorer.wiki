@@ -10,7 +10,10 @@
      - [Page Administration](Sites-Administration#page-administration)  
   * [Mapping a Site to a Separate URL](Site-Mapping)
   * [Creating a New Layout](Layouts)
-  * [Creating a New Site Presentation Component](xx)
+  * [Creating a New Site Presentation Component](Components-Development)
+    - [Front-End Framework Overview](Components-Development#front-end-framework-overview)
+    - [Server-Side Component Registration](Component-Registration)
+    - [Client-Side Component Implementation](Component-Implementation)
 * [Organizations](Documentation#organizations)
 * [Data](Documentation#data)
 
