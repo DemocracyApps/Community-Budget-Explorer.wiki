@@ -4,6 +4,8 @@
 * [Initial Installation](Documentation#initial-installation)
 * [Users & Accounts](Documentation#users--accounts)
 * [Sites](Documentation#sites)
+    * [Sites Administration](Sites-Administration)
+        *[Creating a New Site](Sites-Administration#creating-a-new-site)
 * [Organizations](Documentation#organizations)
 * [Data](Documentation#data)
 ## Introduction
