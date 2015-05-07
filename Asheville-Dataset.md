@@ -8,7 +8,7 @@ It contains 5 category codes plus an account code.
 * Function
 * Cost Center
 
-The first three categories are in strict order of increasing specificity. Not sure whether the last two follow that pattern or cut across the other categories.
+The first three categories are in order of increasing specificity. Not sure whether the last two follow that pattern or cut across the other categories.
 
 Each account has a type. There are 6 account types, but the Asheville data only has revenue and expense.
 
