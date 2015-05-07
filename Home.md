@@ -23,6 +23,7 @@ We are maintaining a [public Trello board](https://trello.com/b/IOI9QhjS/budget-
     - [Front-End Framework Overview](Components-Development#front-end-framework-overview)
     - [Server-Side Component Registration](Component-Registration)
     - [Client-Side Component Implementation](Component-Implementation)
+    - [Important Design Considerations](Component-Design-Considerations)
 * [Organizations](Documentation#organizations)
   * [Creating & Administering a Government Organization](Government-Organizations)
   * [Creating & Administering a Media Organization](Media-Organizations)
