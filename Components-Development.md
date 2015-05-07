@@ -36,3 +36,5 @@ Creating a new display component is, in principle, quite simple, consisting of j
 
 * [Server-Side Component Registration](Component-Registration)
 * [Client-Side Component Implementation](Component-Implementation)
+* [Important Design Considerations](Component-Design-Considerations)
+
