@@ -2,6 +2,7 @@
 
 * [Introduction](Documentation#introduction)
 * [Initial Installation](Documentation#initial-installation)
+* [GBE Server-Side Infrastructure](Documentation#gbe-server-side-infrastructure)
 * [Users & Accounts](Documentation#users--accounts)
 * [Sites](Documentation#sites)
   * [Creating & Administering Sites](Sites-Administration)  
@@ -39,6 +40,9 @@ If you are primarily interested in contributing to front-end development (e.g., 
 If you follow the installation instructions in the main README, you will have a server set up with an administrative superuser (username admin@democracyapps.us, password _democracy01_), the Asheville government organization and sample data, and a sample media organization (Asheville Citizen-Times).
 
 If you want to enable new users to be invited, you will need to set up outgoing email in the gbe/config/mail.php and .env files. If you want to allow login via Facebook, you must register a Facebook app and record the information in the .env file.
+
+## GBE Server-Side Infrastructure
+The server-side infrastructure is implemented using the [Laravel](http://laravel.com/) framework. If anyone is interested in going deeper into this part of the platform, let me know where your interests lie and I can start to document the appropriate portions of the platform. My focus initially has been enabling contributions to the front-end code.
 
 ## Users & Accounts
 
