@@ -73,6 +73,8 @@ Only government organizations can import budget datasets.
 * [Creating & Administering a Media Organization](Media-Organizations)
 
 ## Data
+
+### Introduction
 There are two types of data used in the GBE platform: _datasets_ and _cards_.
 
 A _dataset_ contains spending and/or revenue data for a specific time period (typically a year), with line items generally associated with a set of categories. These can be accessed independently via the [API](Public-Server-API) for use in applications outside the GBE. Within the GBE they can be associated with presentation components, in which case the front-end infrastructure takes care of requesting and preparing datasets for use by the component code. Datasets are associated with government organizations. Information on the Asheville dataset can be found [here](Asheville-Dataset).
