@@ -15,6 +15,8 @@
     - [Server-Side Component Registration](Component-Registration)
     - [Client-Side Component Implementation](Component-Implementation)
 * [Organizations](Documentation#organizations)
+  * [Creating & Administering a Government Organization](Government-Organizations)
+  * [Creating & Administering a Media Organization](Media-Organizations)
 * [Data](Documentation#data)
 
 ## Introduction
