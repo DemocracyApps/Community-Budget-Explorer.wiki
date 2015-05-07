@@ -5,7 +5,9 @@
 * [Users & Accounts](Documentation#users--accounts)
 * [Sites](Documentation#sites)
   * [Sites Administration](Sites-Administration)  
-     - [Creating a New Site](Sites-Administration#creating-a-new-site)
+     - [Creating a New Site](Sites-Administration#creating-a-new-site)  
+     - [Main Site Administration Tabs](Sites-Administration#main-site-administration-tabs)  
+     - [Page Administration](Sites-Administration#page-administration)  
 * [Organizations](Documentation#organizations)
 * [Data](Documentation#data)
 ## Introduction
