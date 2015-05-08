@@ -28,7 +28,7 @@ var SimpleCard = React.createClass({
             return (
                 <div>
                     <h1> {card.title} </h1>
-                    <p>  {card.body}  </p>
+                    <span dangerouslySetInnerHTML={{__html: card.body}} />
                 </div>
             );
         }
@@ -42,6 +42,8 @@ The ``propTypes`` property here is standard for every GBE display component. It 
 The ``componentData`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] (Component-Registration)). The associated object contains information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.componentData['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order established on the server. Here, of course, the array has just a single ID.
 
 Cards are accessed from the ``CardStore``, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so ``cardStore.getCard()`` should not actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available. 
+
+Note that we call the dangerouslySetInnerHTML React workaround because the card body is converted Markdown. Not sure we'll keep doing it this way - it depends on what components need from cards.
 
 ### SlideShow
 
