@@ -1,4 +1,4 @@
-## May 9, 2015
+### May 9, 2015 -EJ
 
 I'll update this entry when done, but I'm working on a modification to component definitions that will let you specify (in the JSON registration file) properties and state variables that the component will use along with default values. 
 
@@ -8,4 +8,3 @@ This won't prevent you from registering state variables from inside the componen
 
 2. With the server expecting to pass in initial state, this is part of the infrastructure to support encoding state in URLs, which lets users share not just a page with default state, but the particular view that they have found.
 
- -EJ
