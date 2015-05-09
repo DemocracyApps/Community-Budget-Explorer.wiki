@@ -1,10 +1,8 @@
 ### May 9, 2015 by [ejaxon](https://github.com/ejaxon)
+You can now add properties to the component definition file registered on the server and allow users to configure them. At the moment, the only allowed configuration type is a select, but I can add more if anyone needs them. See commit messages or 
 
-I'll update this entry when done, but I'm working on a modification to component definitions that will let you specify (in the JSON registration file) properties and state variables that the component will use along with default values. 
+This doesn't prevent you from registering state variables from inside the component, either 100% internal or via the state store, however, specifying them in the definition file registered on the server has the obvious advantage of letting the user change them. In addition, however, with the server expecting to pass in initial state, this is part of the infrastructure to support encoding state in URLs, which lets users share not just a page with default state, but the particular view that they have found.
 
-This won't prevent you from registering state variables from inside the component, either 100% internal or via the state store, however, specifying them in the definition file registered on the server has two advantages:
+There are a couple more changes, but the main one that might impact other developers is that the standard component property ``stateId`` is now called ``storeId`` and now works in the config store as well (though not doing anything with this yet).
 
-1. For properties (and perhaps for state), we can create an interface for overriding default property values as part of configuring the component for a page (although I'll make sure there's a way to indicate whether you want to allow this for any particular value).
-
-2. With the server expecting to pass in initial state, this is part of the infrastructure to support encoding state in URLs, which lets users share not just a page with default state, but the particular view that they have found.
-
+Also now working on a new component called BarchartExplorer that will be a generalization of the interactive bar chart on last year's avlbudget.org.
