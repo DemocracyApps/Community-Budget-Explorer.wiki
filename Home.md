@@ -7,8 +7,8 @@ This and DemocracyApps are not-for profit endeavors.
 
 ### Opportunities to contribute
 We are maintaining a [public Trello board](https://trello.com/b/IOI9QhjS/budget-explorer-2015) for current tasks. There are opportunities to contribute to the core architecture, public-facing presentation components, and processing of incoming data for various municipalities and counties (including yours, if it's not already included!).
-### Recent & Upcoming Changes
 
+### [Recent & Upcoming Changes](Changes)
 In May and June, 2015, there are likely to be a lot of changes as we prepare for the initial release at the end of May and then go through the necessary refactoring during June. Until we come up with a better system, we'll use [this page](Changes) as a place to track anything that you may need to know about.
 
 ### Documentation
