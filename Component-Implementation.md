@@ -16,7 +16,7 @@ var SimpleCard = React.createClass({
 
     propTypes: {
         componentData: React.PropTypes.object.isRequired,
-        stateId: React.PropTypes.number.isRequired
+        storeId: React.PropTypes.number.isRequired
     },
 
     render: function() {
@@ -37,7 +37,7 @@ var SimpleCard = React.createClass({
 
 export default SimpleCard;
 ```
-The ``propTypes`` property here is standard for every GBE display component. It contains two items: ``componentData`` and ``stateId``. Since ``SimpleCard`` doesn't actually make use of ``stateId``, we'll leave discussion of it for later. 
+The ``propTypes`` property here is standard for every GBE display component. It contains two items: ``componentData`` and ``storeId``. Since ``SimpleCard`` doesn't actually make use of ``storeId``, we'll leave discussion of it for later. 
 
 The ``componentData`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] (Component-Registration)). The associated object contains information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.componentData['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order established on the server. Here, of course, the array has just a single ID.
 
@@ -58,7 +58,7 @@ The ``MultiYearTable`` component illustrates two more advanced key aspects of th
 ``MultiYearTable`` creates a simple table with all the rows of data associated with a multi-year dataset, aggregated over a sub-set of categories, restricted to just Expense and Revenue accounts, and thresholded to include only those line items totaling at least $0.01 in some year. In addition to the table, the component presents the user with a drop-down to toggle between revenue and expense data.
 
 #### Properties
-Properties here fall into two groups: the ones that are standard for all display components (``componentData``, and ``stateId``) and those that are specific to this component, which are set locally.
+Properties here fall into two groups: the ones that are standard for all display components (``componentData``, and ``storeId``) and those that are specific to this component, which are set locally.
 
 There are two new properties specific to this component:
 
@@ -79,7 +79,7 @@ The initialization has three specifications:
 * ``accountTypes``, which specifies that only revenue and expense accounts are to be retained.
 * ``amountThreshold``, which causes line items that have no (absolute) value greater than $0.01 in any year to be discarded. 
 
-The ID of the data model created is the only state that is stored locally.
+The ID of the data model created is stored in the external state. In earlier versions, it was stored locally, but that turned out to be a mistake. Switching away from a page and then back causes a new instance of the component to be created. In order to ensure that it accesses the same datamodel, it must uses its storeId to get information on the model. The first time it looks, it doesn't find it and so creates it. Subsequent calls just return the ide.
 
 The last line of ``componentWillMount`` leads us to the next important topic.
 
