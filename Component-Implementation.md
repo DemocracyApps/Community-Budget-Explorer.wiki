@@ -16,6 +16,7 @@ var SimpleCard = React.createClass({
 
     propTypes: {
         componentData: React.PropTypes.object.isRequired,
+        componentProps: React.PropTypes.object.isRequired,
         storeId: React.PropTypes.number.isRequired
     },
 
@@ -37,7 +38,9 @@ var SimpleCard = React.createClass({
 
 export default SimpleCard;
 ```
-The ``propTypes`` property here is standard for every GBE display component. It contains two items: ``componentData`` and ``storeId``. Since ``SimpleCard`` doesn't actually make use of ``storeId``, we'll leave discussion of it for later. 
+The ``propTypes`` property here is standard for every GBE display component. It contains two items: ``componentData``, ``componentProps``, and ``storeId``. Since ``SimpleCard`` doesn't actually make use of ``storeId``, we'll leave discussion of it for later. 
+
+The ``componentProps`` property is a simple name-value hash of properties that have been set in the component definition or by the user in configuring the component.
 
 The ``componentData`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] (Component-Registration)). The associated object contains information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.componentData['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order established on the server. Here, of course, the array has just a single ID.
 
@@ -65,7 +68,7 @@ There are two new properties specific to this component:
 * ``accountTypes`` - these are used in the ``select`` element for selecting revenue or expense data
 * ``dataInitialization`` - the initial configuration (or command) to pass into the ``DataModel`` that determines the base data configuration that will be used (more below).
 
-_IMPORTANT NOTE_: There will obviously be cases where component-specific properties will need to be set on the server. I have not yet implemented this within the administrative interface, but I expect to pass down through something like a ``componentProps`` property, just as the component data is passed in via ``componentData``. This is relatively easy, but I want to have a specific requirement for this before doing it. Let [me](https://github.com/ejaxon) know via Twitter (@ejaxon) if you have need of this .
+_IMPORTANT NOTE (5/9/2015)_: There will obviously be cases where component-specific properties will need to be set on the server. Component JSON definition files now have a new (required) 'props' property (in addition to 'data'). The 'props' property lets the component designer add configuration parameters that can be set by the user when adding to a page (or can simply expose them, without allowing them to be changed). The property is a simple object containing name-value pairs. The names are the names of the properties, the values are objects that have two required properties: 'value' and 'configurable'. The value property is, of course, the value that will be passed in to the component, by default. The 'configurable' property, if true, adds to the configuration dialog for the page component (i.e., in addition to selecting data, the user can set property values). Right now only a 'select' type of configurable property is supported - see the new BarchartExplorer.json component definition file for usage. The value configured by the user overrides that set by default.
 
 #### Data Initialization
 
