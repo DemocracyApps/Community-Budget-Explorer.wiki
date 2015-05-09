@@ -1,4 +1,4 @@
-### May 9, 2015 -EJ
+### May 9, 2015 by ejaxon
 
 I'll update this entry when done, but I'm working on a modification to component definitions that will let you specify (in the JSON registration file) properties and state variables that the component will use along with default values. 
 
