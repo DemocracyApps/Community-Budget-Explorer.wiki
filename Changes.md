@@ -8,7 +8,9 @@ Making some changes to [DataModel.js](https://github.com/DemocracyApps/GBE/blob/
 
 I'll also be adding a ``reduce`` command to the commands that can be passed to ``getData``, with options for the reduce function of ``difference``, ``percent_difference``, and ``average``.
 
-In general, ``DataModel`` is likely to evolve significantly. I'd like to be able to specify a transformation pipeline on the data, for example. For now, though, it's just a quick and dirty implementation of what's required for the May release. With the switch to an object return, we shouldn't have to change the interface as much as we go.
+Note that ``DataModel`` is likely to evolve significantly. I'd like to be able to specify a transformation pipeline on the data, for example. For now, though, it's just a quick and dirty implementation of what's required for the May release. With the switch to an object return, we shouldn't have to change the interface as much as we go.
+
+I am working on the BarchartExplorer component. Since this is the first "real" component, it's likely to drive further changes in the framework, though hopefully minimal.
 
 ### May 9, 2015 by [ejaxon](https://github.com/ejaxon)
 You can now add properties to the component definition file registered on the server and allow users to configure them. At the moment, the only allowed configuration type is a select, but I can add more if anyone needs them. See commit messages or notes in my [change notes file](https://github.com/DemocracyApps/GBE/blob/master/change_notes/ejaxon.md).
