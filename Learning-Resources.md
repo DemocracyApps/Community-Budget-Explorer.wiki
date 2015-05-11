@@ -1,4 +1,4 @@
-No claim that these are either complete or the best places to start, but they are resources that a couple of us have found helpful.
+No claim that these are either complete or the best places to start, but they are resources that a couple of us have found helpful for React, Flux and Laravel.
 
 # React/Flux
 ### Official Sites
