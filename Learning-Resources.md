@@ -1,6 +1,6 @@
 No claim that these are either complete or the best places to start, but they are resources that a couple of us have found helpful.
 
-## React/Flux
+# React/Flux
 ### Official Sites
 * [ReactJS site](https://facebook.github.io/react/) - includes documentation, videos, tutorials, etc. from Facebook
 * [Flux site](https://facebook.github.io/flux/docs/overview.html) - Video, tutorials and documentation from Facebook
@@ -40,7 +40,7 @@ No claim that these are either complete or the best places to start, but they ar
 * [React+d3.js book](https://leanpub.com/reactd3js) - Not free and I haven't read, but perhaps useful.
 
 
-## Laravel
+# Laravel
 
 * [Official Laravel Documentation](http://laravel.com/docs/5.0)
 * [Laracasts](https://laracasts.com/) - Jeffrey Way's Laravel learning site (not free)
