@@ -5,7 +5,7 @@ No claim that these are either complete or the best places to start, but they ar
 * [ReactJS site](https://facebook.github.io/react/) - includes documentation, videos, tutorials, etc. from Facebook
 * [Flux site](https://facebook.github.io/flux/docs/overview.html) - Video, tutorials and documentation from Facebook
 
-### Presentations, Philosophy, Tutorials, Sample Projects, Etc.
+### Philosophy, Tutorials, Sample Projects, Etc.
 * [Trevor Lohrbeer's Intro Deck from Asheville Coders Meeting](http://fastfedora.com/presentations/intro-to-react/#1)
 * [James Long on the how and why of React](http://jlongster.com/Removing-User-Interface-Complexity,-or-Why-React-is-Awesome)
 * [Tyler McGinnis' ReactJS Tutorial](http://tylermcginnis.com/reactjs-tutorial-a-comprehensive-guide-to-building-apps-with-react/)
