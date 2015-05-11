@@ -1,6 +1,6 @@
 
 ### May 11, 2015 by [ejaxon](https://github.com/ejaxon)
-* An update to Elixir (part of Laravel) that just came out changes the default expected location of css and js files from gbe/resources to gbe/resources/assets. Moved them in the project to stay in line with standard locations. (CHECKING IN SHORTLY - WILL REMOVE THIS COMMENT WHEN I DO).
+* An update to Elixir (part of Laravel) that just came out changes the default expected location of css and js files from gbe/resources to gbe/resources/assets. Moved them in the project to stay in line with standard locations.
 
 ### May 10, 2015 by [ejaxon](https://github.com/ejaxon)
 Making some changes to [DataModel.js](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/data/DataModel.js). Rather than returning the rows of data, it returns an object (which was the obvious thing to do in the first place). The object has 3 members for now:
