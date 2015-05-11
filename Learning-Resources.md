@@ -11,6 +11,7 @@ No claim that these are either complete or the best places to start, but they ar
 * [Tyler McGinnis' ReactJS Tutorial](http://tylermcginnis.com/reactjs-tutorial-a-comprehensive-guide-to-building-apps-with-react/)
 [Good info about structuring an app/data flow](https://www.youtube.com/watch?v=KYzlpRvWZ6c&index=9&list=PLb0IAmt7-GS1cbw4qonlQztYV1TAW0sCr)
 * [Interesting fully-realized project structure (localization, authentication, testing, etc)](https://github.com/steida/este)
+
 ### Finding React Components
 * [A Catalog of React Components](https://react.parts/web)
 * [Fixed Data Table by Facebook](http://facebook.github.io/fixed-data-table/)
@@ -23,8 +24,8 @@ No claim that these are either complete or the best places to start, but they ar
 
 ### Interesting CSS frameworks
 
-* [a](http://projects.formidablelabs.com/radium/)
-* [b](https://github.com/petehunt/jsxstyle)
+* [Radium](http://projects.formidablelabs.com/radium/)
+* [jsxstyle](https://github.com/petehunt/jsxstyle)
 
 ### Non-Free Resources
 
