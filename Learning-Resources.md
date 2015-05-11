@@ -12,6 +12,11 @@ No claim that these are either complete or the best places to start, but they ar
 [Good info about structuring an app/data flow](https://www.youtube.com/watch?v=KYzlpRvWZ6c&index=9&list=PLb0IAmt7-GS1cbw4qonlQztYV1TAW0sCr)
 * [Interesting fully-realized project structure (localization, authentication, testing, etc)](https://github.com/steida/este)
 
+### Video Learning Sites (Not Free)
+* [Laracasts: Do you React?](https://laracasts.com/series/do-you-react) - Jeffrey Way's Laravel learning site
+* [Egghead.io: React video series](https://egghead.io/technologies/react) - series on React, Flux & React Native
+
+
 ### Finding React Components
 * [A Catalog of React Components](https://react.parts/web)
 * [Fixed Data Table by Facebook](http://facebook.github.io/fixed-data-table/)
@@ -21,6 +26,7 @@ No claim that these are either complete or the best places to start, but they ar
 
 ### React & D3
 * [Nicolas Hery on Integrating D3.js visualizations in a React app](http://nicolashery.com/integrating-d3js-visualizations-in-a-react-app/)
+* [React+d3.js book](https://leanpub.com/reactd3js) - Not free and I haven't read, but perhaps useful.
 
 ### Interesting CSS frameworks
 
