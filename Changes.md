@@ -1,7 +1,7 @@
 
 ### May 12, 2015 by [ejaxon](https://github.com/ejaxon)
 * Continuing to work on DataModel.js. I've checked in some changes, but not done yet.
-* Integrated [Andrew Swerlick's](https://github.com/AndrewSwerlick) Javascript testing framework for the front-end.
+* Merged [Andrew Swerlick's](https://github.com/AndrewSwerlick) Javascript testing framework for the front-end.
 
 ### May 11, 2015 by [ejaxon](https://github.com/ejaxon)
 * An update to Elixir (part of Laravel) that just came out changes the default expected location of css and js files from gbe/resources to gbe/resources/assets. Moved them in the project to stay in line with standard locations.
