@@ -1,4 +1,8 @@
 
+### May 13, 2015 by [ejaxon](https://github.com/ejaxon)
+* Finished up a revamp of DataModel.js, including pulling out some pieces to DatasetUtilities.js
+* Merged additional changes from [Andrew Swerlick](https://github.com/AndrewSwerlick)
+
 ### May 12, 2015 by [ejaxon](https://github.com/ejaxon)
 * Continuing to work on DataModel.js. I've checked in some changes, but not done yet.
 * Merged [Andrew Swerlick's](https://github.com/AndrewSwerlick) Javascript testing framework for the front-end.
