@@ -1,6 +1,7 @@
 
 ### May 14, 2015 by [ejaxon](https://github.com/ejaxon)
 * Fixed a bug in one of the data processing scripts. All historical AVL data was wrong (the 2014 was OK since it used a different script). Also reprocessed all the sample data so that you'll get the correct version when seeding.
+* Documentation! [Andrew Swerlick]() has added documentation on the front-end testing framework [here](https://github.com/DemocracyApps/GBE/wiki/Component-Implementation#testing-components)
 
 ### May 13, 2015 by [ejaxon](https://github.com/ejaxon)
 * Finished up a revamp of DataModel.js, including pulling out some pieces to DatasetUtilities.js
