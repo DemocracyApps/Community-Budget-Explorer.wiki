@@ -122,18 +122,18 @@ There are a couple obvious advantages to handling state this way. First, because
 
 #### Testing Components
 
-When creating a new component, it is recommended that you write automated tests to ensure it's behavior. We have setup a client side testing framework using [Karma](http://karma-runner.github.io/0.12/index.html) and [Jasmine](http://jasmine.github.io/2.3/introduction.html). Tests can be executed by running the command `npm test`. This will start the Karma test runner in continous mode. You can keep this process running in the background and the tests will re-run every time you change any of the relevant files. If you are running the tests inside of the vagrant development environment they will run entirely in the background. If you are running them on your host machine, Karma will boot up an instance of the chrome browser to run the tests inside. If you do not have chrome installed, the tests will not run.
+When creating a new component, it is recommended that you write automated tests to ensure its behavior. We have set up a client side testing framework using [Karma](http://karma-runner.github.io/0.12/index.html) and [Jasmine](http://jasmine.github.io/2.3/introduction.html). Tests can be executed by running the command `npm test`. This will start the Karma test runner in continuous mode. You can keep this process running in the background and the tests will re-run every time you change any of the relevant files. If you are running the tests inside of the vagrant development environment they will run entirely in the background. If you are running them on your host machine, Karma will boot up an instance of the chrome browser to run the tests inside. If you do not have chrome installed, the tests will not run.
 
-If you want to step into your tests and manually debug them, you can do so using the Chrome developer tools. If running inside of vagrant, boot up Chrome on the host and browse to port 9876 the virtual server (192.168.33.27) and open up developer tools. If you are running the tests on your host machine simply open developer tools on the instance of chrome automatically started when you ran the tests.
+If you want to step into your tests and manually debug them, you can do so using the Chrome developer tools. If running inside of vagrant, boot up Chrome on the host and browse to port 9876 on the virtual server (192.168.33.27) and open up developer tools. If you are running the tests on your host machine simply open developer tools on the instance of Chrome automatically started when you ran the tests.
 
-Tests should be stored in a folder named `__tests__` next to the module they are actual testings. (i.e. resoures/js/SimpleCard.js has a test at resoures/js/tests/SimpleCard-test.js). Test filenames must always end in `-test.js`
+Tests should be stored in a folder named `__tests__` next to the module they are actual testings. (i.e. `resources/js/SimpleCard.js` has a test at `resources/js/__tests__/SimpleCard-test.js)`. Test filenames must always end in `-test.js`
 
 
 ##### Guidelines for writing tests
 
-Component tests should be unit tests, so any dependencies that your component relies on should be mocked. In order to support mocking we use [proxyquireify](https://github.com/thlorenz/proxyquireify), which allows us to stub out any dependencies a component calls in via `require`. This is particularly important to ensure we do not have to fully setup store(s) that a component relies on.
+Component tests should be unit tests, so any dependencies that your component relies on should be mocked. In order to support mocking we use [proxyquireify](https://github.com/thlorenz/proxyquireify), which allows us to stub out any dependencies a component calls in via `require`. This is particularly important to ensure we do not have to fully set up store(s) that a component relies on.
 
-Tests are written using the standard Jasmine `describe` `it` syntax. Your top level describe should just be the component name. If you have a number of different scenarios you are testing based on different component props, you should break them into sub `describe` blocks.
+Tests are written using the standard [Jasmine](http://jasmine.github.io/2.3/introduction.html) `describe` `it` syntax. Your top level describe should just be the component name. If you have a number of different scenarios you are testing based on different component props, you should break them into sub `describe` blocks.
 
 Much of your testing code will rely on methods defined in React.TestUtils, provided by the React framework. This namespace has methods to render components in your test DOM, inspect the current DOM contents, and otherwise validate component behavior. More details on these methods are available in the React documentation [here](https://facebook.github.io/react/docs/test-utils.html).
 
@@ -142,7 +142,9 @@ Much of your testing code will rely on methods defined in React.TestUtils, provi
 Along side proxyquireify, the testing framework also includes some custom helper methods to assist in test writing. These are listed below with explanation
 
 ###### given
-The given method allows you to define lazily evaluated variables for a given set of tests. For those from a ruby background it's similar to rspec/minitests let() method. It helps remove boilerplate/duplicate code by allowing you to setup scenarios for a set of common tests and then override them to properly setup each individual test. See [this gist](https://gist.github.com/traviskaufman/11131303) for an overview of why you might want this sort of setup, and for an idea of how we implemented this method
+The given method allows you to define lazily evaluated variables for a given set of tests. For those from a ruby background it's similar to rspec/minitests let() method. It helps remove boilerplate/duplicate code by allowing you to set up scenarios for a set of common tests and then override them to properly set up each individual test. See [this gist](https://gist.github.com/traviskaufman/11131303) for an overview of why you might want this sort of setup, and for an idea of how we implemented this method.
+
+A simple example is provided for [SimpleCard.js](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/assets/js/components/__tests__/SimpleCard-test.js).
 
 #### Optimizing Out Unnecessary Re-Rendering
 
