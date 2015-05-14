@@ -150,6 +150,21 @@ Any change to the state store results in re-rendering of the entire app. In some
 
 After a ``DataModel`` has been initialized, the output depends only on the commands passed into ``getData``. So in ``shouldComponentUpdate`` we can check whether either the data has changed (perhaps because an additional dataset has been received from the server and processed into the model) or the command that we intend to send is different from the last one that the data model processed. In this case, the component need not track anything at all - it simply needs to know what the current request is and how to render given current state.
 
+## Gotchas
+
+### Invariant Violation: findComponentRoot
+There are a number of things that can cause this, including inappropriate nesting of elements, skipping <tbody> tags, etc. The one that's gotten me a couple times is leaving spaces around the content of an option, e.g.,
+```
+   return <option value={x}> {x} </option>
+```
+This ends up generating 
+```
+   <option value="x"><span> </span>{x}<span> </span></option>
+```
+but the spans are removed by the browser, causing the error.
+
+
+
 ## Final Thoughts
 
 This is a first iteration on both this documentation and on the framework. Please reach out (Twitter: @ejaxon) and let me know how to improve.
