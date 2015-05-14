@@ -9,12 +9,12 @@ The framework tries to follow a fairly pure (perhaps extreme) version of the Rea
 
 1. All state changes are initiated by components (never by stores)
 2. All state changes pass through the dispatcher and are stored in a state store outside the components
-3. Re-rendering is controlled by a single component at the top and the entire app is re-rendered on any state change (although components may optimize performance through judicious use of ``shouldComponentUpdate``). 
+3. Re-rendering is controlled by a single component at the top and the entire app is re-rendered on any state change (although components may optimize performance through judicious use of ``shouldComponentUpdate``).
 
-An advantage of the last item is that components need not register for change events from any of the stores - only the ``Site`` component at the top of the hierarchy registers. 
+An advantage of the last item is that components need not register for change events from any of the stores - only the ``Site`` component at the top of the hierarchy registers.
 
-The framework also makes use of another idea alluded to in the presentation linked above, but not detailed. Components do not work directly with datasets downloaded from the server. Rather they work with a derived structure called a ``DataModel`` that transforms the dataset into a form more usable directly by components. The ``DataModel`` also takes care of caching "assets" to avoid expensive recomputation whenever possible, as well as managing the process of integrating multiple datasets into a single structure as they arrive asynchronously from the server. 
- 
+The framework also makes use of another idea alluded to in the presentation linked above, but not detailed. Components do not work directly with datasets downloaded from the server. Rather they work with a derived structure called a ``DataModel`` that transforms the dataset into a form more usable directly by components. The ``DataModel`` also takes care of caching "assets" to avoid expensive recomputation whenever possible, as well as managing the process of integrating multiple datasets into a single structure as they arrive asynchronously from the server.
+
 ### Component Hierarchy
 The component hierarchy is straightforward. The ``Site`` component is currently very bare bones - it includes a simple navigation menu with all the published pages of the site and a ``BootstrapLayout`` component.
 
@@ -37,4 +37,3 @@ Creating a new display component is, in principle, quite simple, consisting of j
 * [Server-Side Component Registration](Component-Registration)
 * [Client-Side Component Implementation](Component-Implementation)
 * [Important Design Considerations](Component-Design-Considerations)
-

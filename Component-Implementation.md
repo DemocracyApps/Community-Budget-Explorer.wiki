@@ -38,13 +38,13 @@ var SimpleCard = React.createClass({
 
 export default SimpleCard;
 ```
-The ``propTypes`` property here is standard for every GBE display component. It contains two items: ``componentData``, ``componentProps``, and ``storeId``. Since ``SimpleCard`` doesn't actually make use of ``storeId``, we'll leave discussion of it for later. 
+The ``propTypes`` property here is standard for every GBE display component. It contains two items: ``componentData``, ``componentProps``, and ``storeId``. Since ``SimpleCard`` doesn't actually make use of ``storeId``, we'll leave discussion of it for later.
 
 The ``componentProps`` property is a simple name-value hash of properties that have been set in the component definition or by the user in configuring the component.
 
 The ``componentData`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] (Component-Registration)). The associated object contains information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.componentData['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order established on the server. Here, of course, the array has just a single ID.
 
-Cards are accessed from the ``CardStore``, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so ``cardStore.getCard()`` should not actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available. 
+Cards are accessed from the ``CardStore``, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so ``cardStore.getCard()`` should not actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available.
 
 Note that we call the dangerouslySetInnerHTML React workaround because the card body is converted Markdown. Not sure we'll keep doing it this way - it depends on what components need from cards.
 
@@ -74,13 +74,13 @@ _IMPORTANT NOTE (5/9/2015)_: There will obviously be cases where component-speci
 
 Another difference from the previous components is the need for data initialization. This applies to any component that uses dataset data.
 
-In ``componentWillMount``, the component uses the ``ApiActions`` module to fire off requests to the server for the data it will need (note that the IDs are accessed in props via the ``alldata`` tag in exactly the same way as for card data above). Rather than handle receipt and processing of the datasets directly, however, the component creates a ``DataModel`` to take care of this. It passes in the IDs of the datasets to be managed (in this case there are more than one), along with the initialization to be used. 
+In ``componentWillMount``, the component uses the ``ApiActions`` module to fire off requests to the server for the data it will need (note that the IDs are accessed in props via the ``alldata`` tag in exactly the same way as for card data above). Rather than handle receipt and processing of the datasets directly, however, the component creates a ``DataModel`` to take care of this. It passes in the IDs of the datasets to be managed (in this case there are more than one), along with the initialization to be used.
 
-The initialization has three specifications: 
+The initialization has three specifications:
 
 * ``hierarchy``, which specifies that only the Fund, Department, and Division categories are to be used and in that order. This causes the ``DataModel`` to filter out all other account data and to aggregate all any additional categories (e.g., Account, Cost Center, etc.) under the Division category.  
 * ``accountTypes``, which specifies that only revenue and expense accounts are to be retained.
-* ``amountThreshold``, which causes line items that have no (absolute) value greater than $0.01 in any year to be discarded. 
+* ``amountThreshold``, which causes line items that have no (absolute) value greater than $0.01 in any year to be discarded.
 
 The ID of the data model created is stored in the external state. In earlier versions, it was stored locally, but that turned out to be a mistake. Switching away from a page and then back causes a new instance of the component to be created. In order to ensure that it accesses the same datamodel, it must uses its storeId to get information on the model. The first time it looks, it doesn't find it and so creates it. Subsequent calls just return the ide.
 
@@ -98,7 +98,7 @@ During initialization of the app, every component is assigned a unique ID that i
         stateStore.setComponentState(this.props.stateId, {selectedItem: AccountTypes.REVENUE});
 ```
 
-and then access it in the ``render()`` function with: 
+and then access it in the ``render()`` function with:
 
 ```jsx
         var selectedItem = stateStore.getComponentStateValue(this.props.stateId, 'selectedItem');
@@ -118,7 +118,31 @@ The significant point here though is the method for registering a change as a re
         });
     }
 ```
-There are a couple obvious advantages to handling state this way. First, because all state changes flow through a single dispatcher, it is trivial to implement something like logging. We may also save out the state of the entire application and recreate it at some other time, something that would be impossible if state were stored internally by each component. 
+There are a couple obvious advantages to handling state this way. First, because all state changes flow through a single dispatcher, it is trivial to implement something like logging. We may also save out the state of the entire application and recreate it at some other time, something that would be impossible if state were stored internally by each component.
+
+#### Testing Components
+
+When creating a new component, it is recommended that you write automated tests to ensure it's behavior. We have setup a client side testing framework using Karma and Jasmine. Tests can be executed by running the command `npm test`. This will start the Karma test runner in continous mode. You can keep this process running in the background and the tests will re-run every time you change any of the relevant files. If you are running the tests inside of the vagrant development environment they will run entirely in the background. If you are running them on your host machine, Karma will boot up an instance of the chrome browser to run the tests inside. If you do not have chrome installed, the tests will not run.
+
+If you want to step into your tests and manually debug them, you can do so using the Chrome developer tools. If running inside of vagrant, boot up Chrome on the host and browse to port 9876 the virtual server (192.168.33.27) and open up developer tools. If you are running the tests on your host machine simply open developer tools on the instance of chrome automatically started when you ran the tests.
+
+Tests should be stored in a folder named `__tests__` next to the module they are actual testings. (i.e. resoures/js/SimpleCard.js has a test at resoures/js/tests/SimpleCard-test.js). Test filenames must always end in `-test.js`
+
+
+##### Guidelines for writing tests
+
+Component tests should be unit tests, so any dependencies that your component relies on should be mocked. In order to support mocking we use proxyquireify, which allows us to stub out any dependencies a component calls in via `require`. This is particularly important to ensure we do not have to fully setup store(s) that a component relies on.
+
+Tests are written using the standard Jasmine `describe` `it` syntax. Your top level describe should just be the component name. If you have a number of different scenarios you are testing based on different component props, you should break them into sub `describe` blocks.
+
+Much of your testing code will rely on methods defined in React.TestUtils, provided by the React framework. This namespace has methods to render components in your test DOM, inspect the current DOM contents, and otherwise validate component behavior. More details on these methods are available in the React documentaiton here.
+
+##### Helper Methods
+
+Along side proxyquireify, the testing framework also includes some custom helper methods to assist in test writing. These are listed below with explanation
+
+###### given
+The given method allows you to define lazily evaluated variables for a given set of tests. For those from a ruby background it's similar to rspec/minitests let() method. It helps remove boilerplate/duplicate code by allowing you to setup scenarios for a set of common tests and then override them to properly setup each individual test
 
 #### Optimizing Out Unnecessary Re-Rendering
 
@@ -129,4 +153,3 @@ After a ``DataModel`` has been initialized, the output depends only on the comma
 ## Final Thoughts
 
 This is a first iteration on both this documentation and on the framework. Please reach out (Twitter: @ejaxon) and let me know how to improve.
-
