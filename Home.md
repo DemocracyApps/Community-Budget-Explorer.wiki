@@ -38,6 +38,7 @@ In May and June, 2015, there are likely to be a lot of changes as we prepare for
   * [Input Data Processing]()
   * [Public Data API]()
   * [Asheville Dataset](Asheville-Dataset)
+* [Learning Resources](Learning-Resources)
 
 This project is in active development. If you are interested in helping or just following what's going on, head over to the [Open Budgets Project Discussion List](https://groups.google.com/forum/?hl=en#!forum/open-budgets-project) or join the budget discussion on the [Code for Asheville budget Slack channel](http://www.codeforasheville.org/slack/).
 

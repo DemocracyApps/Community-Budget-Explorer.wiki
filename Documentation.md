@@ -25,6 +25,7 @@
   * [Input Data Processing]()
   * [Public Data API]()
   * [Asheville Dataset](Asheville-Dataset)
+* [Learning Resources](Learning-Resources)
 
 ## Introduction
 The current documentation is targeted at developers who will set up their own GBE server or work with DemocracyApps to set up a site on a server we manage. If you are interested in getting help to add your own community to the platform, please email Eric Jackson (eric.jackson@democracyapps.us).

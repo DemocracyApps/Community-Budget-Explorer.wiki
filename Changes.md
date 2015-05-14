@@ -1,4 +1,18 @@
 
+### May 14, 2015 by [ejaxon](https://github.com/ejaxon)
+* Fixed a bug in one of the data processing scripts. All historical AVL data was wrong (the 2014 was OK since it used a different script). Also reprocessed all the sample data so that you'll get the correct version when seeding.
+
+### May 13, 2015 by [ejaxon](https://github.com/ejaxon)
+* Finished up a revamp of DataModel.js, including pulling out some pieces to DatasetUtilities.js
+* Merged additional changes from [Andrew Swerlick](https://github.com/AndrewSwerlick)
+
+### May 12, 2015 by [ejaxon](https://github.com/ejaxon)
+* Continuing to work on DataModel.js. I've checked in some changes, but not done yet.
+* Merged [Andrew Swerlick's](https://github.com/AndrewSwerlick) Javascript testing framework for the front-end.
+
+### May 11, 2015 by [ejaxon](https://github.com/ejaxon)
+* An update to Elixir (part of Laravel) that just came out changes the default expected location of css and js files from gbe/resources to gbe/resources/assets. Moved them in the project to stay in line with standard locations.
+
 ### May 10, 2015 by [ejaxon](https://github.com/ejaxon)
 Making some changes to [DataModel.js](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/data/DataModel.js). Rather than returning the rows of data, it returns an object (which was the obvious thing to do in the first place). The object has 3 members for now:
 
