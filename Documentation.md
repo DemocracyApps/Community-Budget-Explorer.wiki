@@ -1,31 +1,3 @@
-## Documentation Table of Contents
-
-* [Introduction](Documentation#introduction)
-* [Initial Installation](Documentation#initial-installation)
-* [GBE Server-Side Infrastructure](Documentation#gbe-server-side-infrastructure)
-* [Users & Accounts](Documentation#users--accounts)
-* [Sites](Documentation#sites)
-  * [Creating & Administering Sites](Sites-Administration)  
-     - [Creating a New Site](Sites-Administration#creating-a-new-site)  
-     - [Main Site Administration Tabs](Sites-Administration#main-site-administration-tabs)  
-     - [Page Administration](Sites-Administration#page-administration)  
-  * [Mapping a Site to a Separate URL](Site-Mapping)
-  * [Creating a New Layout](Layouts)
-  * [Creating a New Site Presentation Component](Components-Development)
-    - [Front-End Framework Overview](Components-Development#front-end-framework-overview)
-    - [Server-Side Component Registration](Component-Registration)
-    - [Client-Side Component Implementation](Component-Implementation)
-    - [Important Design Considerations](Component-Design-Considerations)
-* [Organizations](Documentation#organizations)
-  * [Creating & Administering a Government Organization](Government-Organizations)
-  * [Creating & Administering a Media Organization](Media-Organizations)
-* [Data](Documentation#data)
-  * [Introduction](Documentation#data)
-  * [Core Data Objects]()
-  * [Input Data Processing]()
-  * [Public Data API]()
-  * [Asheville Dataset](Asheville-Dataset)
-* [Learning Resources](Learning-Resources)
 
 ## Introduction
 The current documentation is targeted at developers who will set up their own GBE server or work with DemocracyApps to set up a site on a server we manage. If you are interested in getting help to add your own community to the platform, please email Eric Jackson (eric.jackson@democracyapps.us).
