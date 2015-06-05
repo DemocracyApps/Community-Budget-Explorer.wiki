@@ -12,59 +12,64 @@ Each data definition item consists of a tag, a name, a description, and a type. 
 
 This definition is used on the site administration pages to determine what information the user must configure for the component. It is also used to determine what data to transmit to the the front-end app and how to organize it.
 
-The following is the component definition for the BarchartExplorer that is included out of the box. It is a generalization of the interactive barchart on the 2014 avlbudget.org.
+The following is the component definition for SimpleCard. The component takes and outputs a single card: Two of them are used, for example, on the About page on the Asheville budget site](http://avlbudget.org/About): one has the basic About page content, and the other simply embeds a Google form.
 
 ```json
 {
-  "name":"BarchartExplorer",
-  "description": "Interactive barchart for exploring hierarchical datasets. Takes a single dataset or multiple datasets plus a function reduce them to a single set.",
+  "name": "SimpleCard",
+  "description": "Just a simple display of a single card",
+  "props": {},
   "data": [
     {
-      "tag":"mydatasets",
-      "name":"Datasets for the BarchartExplorer",
-      "description":"Add datasets in any order - sequencing is handled automatically.",
-      "type":"multidataset"
+      "tag": "mycard",
+      "name": "Your Card",
+      "description": "Pick a card, any card",
+      "type": "card"
     }
   ],
   "props": {
-    "max_items": {
-      "value": 10,
-      "configurable": false
-    },
-    "reduce": {
-      "value": "absolute_change",
+    "headerTag": {
+      "value": "1",
       "configurable": true,
-      "label": "Select reduction method",
-      "type":"select",
+      "label": "Select type of header tag",
+      "type": "select",
       "options": [
         {
-          "name": "None",
-          "value": "none",
-          "description": "No reduction, using a single dataset."
+          "name": "No header",
+          "value": "0",
+          "description": "No header"
         },
         {
-          "name": "Absolute Change",
-          "value": "absolute_change",
-          "description": "Value difference between a later and earlier period. Max of 2 datasets."
+          "name": "H1",
+          "value": "1",
+          "description": "H1"
         },
         {
-          "name": "Percent Change",
-          "value": "percent_change",
-          "description": "Percentage difference between a later and earlier period. Max of 2 datasets."
+          "name": "H2",
+          "value": "2",
+          "description": "H2"
         },
         {
-          "name": "Average",
-          "value": "average",
-          "description": "Average of arbitrary number of datasets"
+          "name": "H3",
+          "value": "3",
+          "description": "H3"
+        },
+        {
+          "name": "H4",
+          "value": "4",
+          "description": "H4"
+        },
+        {
+          "name": "H5",
+          "value": "5",
+          "description": "H5"
         }
       ]
     }
-  },
-  "state": {
-
   }
-}```
-The props array is particularly useful for creating properties that the user can configure for a particular use of the component. If ``configurable`` is set to true, the configuration page for the component will automatically generate a dialog for the property. Right now only the select type is supported.
+}
+```
+The props array is particularly useful for creating properties that the user can configure for a particular use of the component. If ``configurable`` is set to true, the configuration page for the component will automatically generate a dialog for the property. Right now only the select type is supported. In the example above, the headerTag property lets the user specify how the title on the card displays (H1, H2, ... or not displayed).
 
 New components may be registered on the server in the _Components_ tab of the system administration section (i.e., you must be a superuser). In addition, you may place the definition JSON file in gbe/resources/definitions/components and the component will be automatically registered during server initialization (in the [system seeder](https://github.com/DemocracyApps/GBE/blob/master/gbe/database/seeds/SystemSeeder.php)). During development on your own instance of a server, re-initializing the system is straightforward. From the gbe subdirectory on the server, run:
 
