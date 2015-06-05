@@ -10,26 +10,55 @@ Here is the JSX code for ``SimpleCard`` in full:
 
 ```jsx
 import React from 'react';
+
 var cardStore = require('../stores/CardStore');
 
 var SimpleCard = React.createClass({
 
     propTypes: {
+        site: React.PropTypes.object.isRequired,
         componentData: React.PropTypes.object.isRequired,
         componentProps: React.PropTypes.object.isRequired,
         storeId: React.PropTypes.number.isRequired
     },
 
+
     render: function() {
         var card = cardStore.getCard(this.props.componentData['mycard'].ids[0]);
+
+        var renderTitle = function(tagLevel, card) {
+            if (tagLevel && tagLevel > 0) {
+                switch (tagLevel) {
+                    case 1:
+                        return <h1>{card.title}</h1>
+                        break;
+                    case 2:
+                        return <h2>{card.title}</h2>
+                        break;
+                    case 3:
+                        return <h3>{card.title}</h3>
+                        break;
+                    case 4:
+                        return <h4>{card.title}</h4>
+                        break;
+                    case 5:
+                        return <h5>{card.title}</h5>
+                        break;
+                }
+            }
+        };
+
         if (card == undefined) {
-            return <div>SimpleCard loading ...</div>
+            return <div >SimpleCard loading ... </div>
         }
         else {
             return (
-                <div>
-                    <h1> {card.title} </h1>
-                    <span dangerouslySetInnerHTML={{__html: card.body}} />
+                <div className="row">
+                    <div className="col-md-12">
+                        {renderTitle(Number(this.props.componentProps.headerTag), card)}
+
+                        <span dangerouslySetInnerHTML={{__html: card.body}} />
+                    </div>
                 </div>
             );
         }
@@ -38,13 +67,14 @@ var SimpleCard = React.createClass({
 
 export default SimpleCard;
 ```
-The ``propTypes`` property here is standard for every GBE display component. It contains two items: ``componentData``, ``componentProps``, and ``storeId``. Since ``SimpleCard`` doesn't actually make use of ``storeId``, we'll leave discussion of it for later.
+The ``propTypes`` property here is standard for every GBE display component. It contains four items:
+``site``, ``componentData``, ``componentProps``, and ``storeId``. Since ``SimpleCard`` doesn't actually make use of ``site`` or ``storeId``, we'll leave discussion of them for later.
 
 The ``componentProps`` property is a simple name-value hash of properties that have been set in the component definition or by the user in configuring the component.
 
 The ``componentData`` property is a hash. The hash keys are the tags specified in the component definition file (see [here] (Component-Registration)). The associated object contains information the component needs to access the data elements it will use (cards, cardsets, datasets and multidatasets). In the case of a card or cardset, ``this.props.componentData['tag'].ids`` is an array of IDs of the cards it needs. If the component has requested a cardset, the array will be in the order established on the server. Here, of course, the array has just a single ID.
 
-Cards are accessed from the ``CardStore``, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so ``cardStore.getCard()`` should not actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available.
+Cards are accessed from the ``CardStore``, as shown in the code. At this point, all cards are downloaded at the same time as the page itself, so ``cardStore.getCard()`` should never actually return ``undefined``, but this may change in the future. It is important that the React component always have a reasonable behavior for the render method when no data is available.
 
 Note that we call the dangerouslySetInnerHTML React workaround because the card body is converted Markdown. Not sure we'll keep doing it this way - it depends on what components need from cards.
 
@@ -54,11 +84,13 @@ The ``SlideShow`` component is very similar to ``SimpleCard``. It receives a car
 
 The ``SlideShow`` component is, however, a useful example of a React component built on top of functionality provided by an outside library (here a jQuery plugin called _FlexSlider_). Note the need to call ``flexslider()`` on the component both on initial mount and after every update.
 
-### MultiYearTable
+### HistoryTable
 
-The ``MultiYearTable`` component illustrates two more advanced key aspects of the front-end framework: the ``DataModel`` interface and externalization of state. The code can be viewed [here](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/components/MultiYearTable.js).
+__NOTE: The rest of the documentation below is basically correct, but I am in the process of simplifying things before the June CityCampNC Hackathon. I will update this documentation to reflect that as soon as I am done - @ejaxon__
 
-``MultiYearTable`` creates a simple table with all the rows of data associated with a multi-year dataset, aggregated over a sub-set of categories, restricted to just Expense and Revenue accounts, and thresholded to include only those line items totaling at least $0.01 in some year. In addition to the table, the component presents the user with a drop-down to toggle between revenue and expense data.
+The ``HistoryTable`` component illustrates two more advanced key aspects of the front-end framework: the ``DataModel`` interface and externalization of state. The code can be viewed [here](https://github.com/DemocracyApps/GBE/blob/master/gbe/resources/js/components/MultiYearTable.js).
+
+``HistoryTable`` creates a simple table with all the rows of data associated with a multi-year dataset, aggregated over a sub-set of categories, restricted to just Expense and Revenue accounts, and thresholded to include only those line items totaling at least $0.01 in some year. In addition to the table, the component presents the user with a drop-down to toggle between revenue and expense data.
 
 #### Properties
 Properties here fall into two groups: the ones that are standard for all display components (``componentData``, and ``storeId``) and those that are specific to this component, which are set locally.
