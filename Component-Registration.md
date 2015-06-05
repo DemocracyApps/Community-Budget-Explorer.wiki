@@ -76,4 +76,25 @@ New components may be registered on the server in the _Components_ tab of the sy
      ./artisan migrate:rollback
      ./artisan migrate --seed
 
+The configuration file for the HistoryTable is even simpler, since it has no options. It simply specifies that the user should select one or more datasets:
 
+```json
+{
+  "name":"HistoryTable",
+  "description": "Interactive table component for exploring multi-year data. Takes 2+ datasets.",
+  "data": [
+    {
+      "tag":"mydatasets",
+      "name":"Datasets for HistoryTable",
+      "description":"Add datasets in any order - sequencing is handled automatically.",
+      "type":"multidataset"
+    }
+  ],
+  "props": {
+
+  },
+  "state": {
+
+  }
+}
+```
